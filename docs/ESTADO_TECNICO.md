@@ -42,6 +42,7 @@
 - Missões genéricas aceitam objetivos por eventos/contadores e preservam progresso.
 - Gatilho técnico no mapa registra evento de missão; progresso integra o save versão 3 com compatibilidade anterior.
 - XP individual usa tabela configurável; treinamento aplica atributos, condição, vínculo e personalidade por políticas de eficiência orientadas a dados.
+- Batalhas distribuem XP individual por participação auditável; ação, dano, suporte, defesa, derrota de alvo e vitória possuem pesos configuráveis, e o resultado é persistido antes do autosave.
 - Seguidor técnico acompanha o jogador nas duas áreas sem definir criatura canônica.
 - Inventário visual de exploração permite usar item de condição configurável fora da batalha.
 - Encerramento da batalha técnica grava autosave antes do retorno à exploração.

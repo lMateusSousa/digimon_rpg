@@ -24,11 +24,14 @@ var burn := StatusDefinition.new()
 var item := BattleItemDefinition.new()
 var item_inventory := BattleItemInventory.new()
 var report := BattleReport.new()
+var battle_participation_policy := BattleParticipationPolicy.new()
+var progression_policy := ProgressionPolicy.new()
 var active_actor: CombatantState
 var pending_action: StringName
 var ai_turn_pending := false
 var round_transition_pending := false
 var post_battle_autosave_done := false
+var battle_progression_awarded := false
 var animation_busy := false
 
 
@@ -61,9 +64,17 @@ func _setup_battle() -> void:
 	enemy_profile.damage_weight = 100
 	enemy_profile.finishing_blow_bonus = 50
 	enemy_profile.technique_mp_cost_weight = 1
+	# Valores técnicos para exercitar o fluxo; não representam balanceamento aprovado.
+	battle_participation_policy.action_xp = 2
+	battle_participation_policy.defend_xp = 2
+	battle_participation_policy.support_xp = 3
+	battle_participation_policy.target_defeated_xp = 4
+	battle_participation_policy.victory_xp = 5
+	battle_participation_policy.damage_per_xp = 10
+	progression_policy.cumulative_xp_thresholds = [20, 50, 100]
 	var definitions := [
-		[&"aliado_slot_1", 0, 0, 0, 12, CombatAttribute.Kind.VACCINE],
-		[&"aliado_slot_2", 0, 1, 1, 7, CombatAttribute.Kind.INFORMATION],
+		[&"technical_creature", 0, 0, 0, 12, CombatAttribute.Kind.VACCINE],
+		[&"technical_creature_2", 0, 1, 1, 7, CombatAttribute.Kind.INFORMATION],
 		[&"oponente_slot_1", 1, 0, 2, 9, CombatAttribute.Kind.VIRUS],
 		[&"oponente_slot_2", 1, 1, 3, 4, CombatAttribute.Kind.INFORMATION],
 	]
@@ -120,6 +131,7 @@ func _prepare_next_actor() -> void:
 			"LADO VENCEDOR: %d" % outcome.winner_side_id
 		)
 		log_label.text += "\nAÇÕES REGISTRADAS: %d" % report.entry_count()
+		_award_battle_progression(outcome)
 		_autosave_after_battle()
 		return_button.visible = true
 		return
@@ -336,3 +348,29 @@ func _autosave_after_battle() -> void:
 	)
 	if error == OK:
 		log_label.text += "\nAUTOSAVE CONCLUÍDO"
+
+
+func _award_battle_progression(outcome: BattleOutcome) -> void:
+	if battle_progression_awarded:
+		return
+	battle_progression_awarded = true
+	var game_session := get_node_or_null("/root/GameSession")
+	if game_session == null:
+		return
+	var results := BattleProgressionService.award(
+		report,
+		game_session.creatures,
+		battle_participation_policy,
+		progression_policy,
+		outcome.state == BattleOutcome.State.WON and outcome.winner_side_id == 0
+	)
+	if results.is_empty():
+		log_label.text += "\nSEM XP DE PARTICIPAÇÃO"
+		return
+	log_label.text += "\nXP INDIVIDUAL POR PARTICIPAÇÃO"
+	for result in results:
+		log_label.text += "\n%s: +%d XP • NÍVEL %d" % [
+			String(result.creature_id), result.awarded_xp, result.current_level,
+		]
+		if result.leveled_up():
+			log_label.text += " (SUBIU DE %d)" % result.previous_level

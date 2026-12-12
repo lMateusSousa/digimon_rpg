@@ -9,11 +9,8 @@ var mission_definitions: Dictionary[StringName, MissionDefinition] = {}
 func _ready() -> void:
 	# Estado exclusivamente técnico para exercitar UI e persistência antes do conteúdo canônico.
 	if creatures.is_empty():
-		var placeholder := CreaturePersistentState.new()
-		placeholder.id = &"technical_creature"
-		placeholder.condition.fatigue = 2
-		placeholder.condition.stress = 1
-		creatures.append(placeholder)
+		creatures.append(_create_technical_creature(&"technical_creature", 2, 1))
+		creatures.append(_create_technical_creature(&"technical_creature_2", 1, 2))
 	if inventory.item_ids().is_empty():
 		inventory.add(&"technical_recovery_item", 2)
 	if mission_definitions.is_empty():
@@ -61,3 +58,15 @@ func replace_missions(data: Array[Dictionary]) -> void:
 
 func record_mission_event(event_id: StringName, amount: int = 1) -> void:
 	mission_tracker.record_event(mission_definitions, event_id, amount)
+
+
+func _create_technical_creature(
+	creature_id: StringName,
+	fatigue: int,
+	stress: int
+) -> CreaturePersistentState:
+	var placeholder := CreaturePersistentState.new()
+	placeholder.id = creature_id
+	placeholder.condition.fatigue = fatigue
+	placeholder.condition.stress = stress
+	return placeholder

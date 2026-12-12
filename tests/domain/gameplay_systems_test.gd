@@ -7,6 +7,7 @@ static func run() -> Array[String]:
 	_test_equipment_and_crafting(failures)
 	_test_mission_progress(failures)
 	_test_progression_and_training(failures)
+	_test_battle_participation_progression(failures)
 	_test_field_item_use(failures)
 	return failures
 
@@ -102,4 +103,47 @@ static func _test_field_item_use(failures: Array[String]) -> void:
 	_expect(
 		creature.condition.fatigue == 1 and creature.condition.stress == 1,
 		"Item de campo deveria alterar condição configurada.", failures
+	)
+
+
+static func _test_battle_participation_progression(failures: Array[String]) -> void:
+	var first := CreaturePersistentState.new()
+	first.id = &"first_participant"
+	var second := CreaturePersistentState.new()
+	second.id = &"second_participant"
+	var report := BattleReport.new()
+	var attack := ActionResult.new()
+	attack.succeeded = true
+	attack.actor_id = first.id
+	attack.target_id = &"technical_opponent"
+	attack.action_label = "ATAQUE"
+	attack.applied_damage = 25
+	attack.target_defeated = true
+	report.record_action(1, attack)
+	var support := ActionResult.new()
+	support.succeeded = true
+	support.actor_id = second.id
+	support.target_id = first.id
+	support.action_label = "ITEM"
+	support.restored_hp = 10
+	report.record_action(1, support)
+	var battle_policy := BattleParticipationPolicy.new()
+	battle_policy.action_xp = 2
+	battle_policy.support_xp = 3
+	battle_policy.target_defeated_xp = 4
+	battle_policy.victory_xp = 5
+	battle_policy.damage_per_xp = 10
+	var level_policy := ProgressionPolicy.new()
+	level_policy.cumulative_xp_thresholds = [10, 30]
+	var participants: Array[CreaturePersistentState] = [first, second]
+	var results := BattleProgressionService.award(
+		report, participants, battle_policy, level_policy, true
+	)
+	_expect(results.size() == 2, "Cada participante ativo deveria receber resultado individual.", failures)
+	_expect(first.progression.total_xp == 13, "Dano, derrota e vitória deveriam compor o XP individual.", failures)
+	_expect(second.progression.total_xp == 10, "Suporte e vitória deveriam compor o XP individual.", failures)
+	_expect(first.progression.level == 2, "XP de batalha deveria atualizar o nível pela tabela.", failures)
+	_expect(
+		first.progression.participation_xp.get(&"battle_participation", 0) == 13,
+		"A origem do XP de batalha deveria permanecer auditável.", failures
 	)
