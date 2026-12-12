@@ -9,6 +9,7 @@ static func run() -> Array[String]:
 	_test_exploration_save_service(failures)
 	_test_autosave_uses_independent_slot(failures)
 	_test_inventory_round_trip_and_schema_migration(failures)
+	_test_creature_persistent_state(failures)
 	return failures
 
 
@@ -139,4 +140,26 @@ static func _test_inventory_round_trip_and_schema_migration(failures: Array[Stri
 		"Snapshot atual deveria preservar inventário.",
 		failures
 	)
+
+
+static func _test_creature_persistent_state(failures: Array[String]) -> void:
+	var creature := CreaturePersistentState.new()
+	creature.id = &"technical_creature"
+	creature.condition.adjust_fatigue(4)
+	creature.condition.adjust_stress(2)
+	creature.condition.adjust_motivation(7)
+	creature.bond.adjust_trust(3)
+	creature.bond.adjust_affection(5)
+	creature.bond.adjust_respect(1)
+	creature.personality.set_trait(&"technical_trait", -2)
+	var memory := MemoryRecord.new()
+	memory.id = &"technical_memory"
+	memory.context = {"decision": "placeholder"}
+	_expect(creature.remember(memory) == OK, "Criatura deveria registrar memória válida.", failures)
+	var restored := CreaturePersistentState.from_dict(creature.to_dict())
+	_expect(restored.is_valid(), "Estado persistente restaurado deveria ser válido.", failures)
+	_expect(restored.condition.fatigue == 4, "Fadiga deveria persistir.", failures)
+	_expect(restored.bond.affection == 5, "Afeto deveria persistir independentemente.", failures)
+	_expect(restored.personality.value(&"technical_trait") == -2, "Traço dinâmico deveria persistir.", failures)
+	_expect(restored.memories.size() == 1, "Memórias deveriam persistir.", failures)
 

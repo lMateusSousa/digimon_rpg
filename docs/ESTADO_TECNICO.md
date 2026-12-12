@@ -32,6 +32,7 @@
 - Checkpoint técnico grava um autosave separado, carregável pelo menu sem sobrescrever slots manuais.
 - Inventário geral persistente com categorias aprovadas e quantidades determinísticas, sem conteúdo ou limites de balanceamento inventados.
 - Contrato de save evoluído para versão 2, mantendo carregamento compatível de snapshots da versão 1.
+- Estado persistente de criatura preparado para fadiga, estresse, motivação, confiança, afeto, respeito, personalidade dinâmica e memórias individuais.
 - Testes cobrem serialização, gravação, carregamento, listagem e exclusão de slot isolado.
 - Triângulo de atributos implementado e testado: Vacina > Vírus > Informação > Vacina.
 - Fórmula de dano físico/especial, resolvedor de ataque/técnica, consumo de MP, recarga, defesa e derrota implementados no domínio.

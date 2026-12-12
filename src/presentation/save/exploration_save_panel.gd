@@ -46,11 +46,13 @@ func _save_selected_slot() -> void:
 		status_label.text = "EXPLORAÇÃO INDISPONÍVEL"
 		return
 	var inventory_state := {}
+	var party_state: Array[Dictionary] = []
 	var game_session := get_node_or_null("/root/GameSession")
 	if game_session != null:
 		inventory_state = game_session.call("inventory_to_dict")
+		party_state = game_session.call("creatures_to_array")
 	var error := _service.save_position(
-		_selected_slot_id(), _scene_path, _player.global_position, inventory_state
+		_selected_slot_id(), _scene_path, _player.global_position, inventory_state, party_state
 	)
 	status_label.text = "SALVO" if error == OK else "ERRO: %s" % error_string(error)
 	_refresh_buttons()
@@ -74,6 +76,7 @@ func _load_selected_slot() -> void:
 	var game_session := get_node_or_null("/root/GameSession")
 	if game_session != null:
 		game_session.call("replace_inventory", loaded.snapshot.inventory_state)
+		game_session.call("replace_creatures", loaded.snapshot.party_state)
 	var error: Error = game_flow.call("travel_to_scene", scene_path, position)
 	if error != OK:
 		status_label.text = "ERRO: %s" % error_string(error)

@@ -19,6 +19,7 @@ Todas as mudanças relevantes serão registradas aqui. O projeto segue o formato
 - Menu manual de três slots para salvar e carregar cena e posição durante a exploração.
 - Checkpoint técnico com autosave independente dos três slots manuais.
 - Inventário geral orientado a dados e migração compatível do save versão 1 para versão 2.
+- Estado persistente genérico de condição, vínculo, personalidade e memórias das criaturas.
 - Condições de combate orientadas a dados e dano periódico no fim do turno afetado.
 - Salvamento local versionado com múltiplos slots e escrita por arquivo temporário.
 - Smoke tests headless e ferramenta PowerShell de verificação.
