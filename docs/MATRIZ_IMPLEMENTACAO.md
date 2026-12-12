@@ -1,0 +1,29 @@
+# Matriz de implementação
+
+Estado consolidado em 12/12/2026. `Implementado` significa fundação funcional e testada com conteúdo técnico; não significa conteúdo final ou balanceamento aprovado.
+
+| Sistema solicitado | Estado técnico | Ainda configurável ou pendente |
+|---|---|---|
+| Equipamentos | Implementado e testado | Slots, compatibilidades, efeitos e conteúdo final |
+| Fabricação | Implementada e testada | Receitas, oficinas, custos e conteúdo final |
+| Missões, objetivos e gatilhos | Implementados e persistentes | Missões narrativas, recompensas, textos e consequências |
+| XP e progressão individual | Implementados por tabela | Curva, limite de nível e ganhos automáticos finais |
+| Treinamento e condição | Implementados por definições | Atividades, valores e minigames finais |
+| Vínculo afetando sistemas | Política configurável aplicada ao treino | Pesos e outros sistemas afetados |
+| Seguidores | Seguidor técnico funcional | Formação, escolha por história, animações e autonomia |
+| Inventário visual e item de campo | Implementados | Layout final, catálogo, alvos e efeitos finais |
+| Autosave | Checkpoint e pós-batalha implementados | Marcos narrativos e política final de retenção |
+| Joystick virtual | Implementado sobre `InputMap` | Layout, escala, orientação e acessibilidade finais |
+| Pipeline de arte | Validador Python implementado | Assets aprovados e integração opcional com ferramentas externas |
+| Exportação Android | APK debug arm64 gerado e assinado | Teste em dispositivo, ícones finais, orientação e pacote oficial |
+| IA estratégica | Perfil determinístico implementado | Perfis por inimigo, chefes, memória e balanceamento |
+| Animações de batalha | Aproximação, impacto e retorno implementados | Sprites, tempos e efeitos finais |
+| Multiplayer local | Hub em memória para quatro participantes testado | Autoridade real, processos separados, latência e reconexão |
+| Multiplayer online | Contrato de convite/conexão criado | Provedor, relay/NAT, autenticação, custos e persistência |
+
+## Limites preservados
+
+- Nenhuma criatura, missão, item, receita, região ou personagem técnico é canônico.
+- Valores do laboratório são placeholders e não constituem balanceamento aprovado.
+- A base online não escolhe P2P, servidor dedicado ou relay.
+- Evolução original, quinto recurso especial, crítico, precisão, esquiva, desempate e recarga definitiva continuam aguardando decisão.

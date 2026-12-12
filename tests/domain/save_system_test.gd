@@ -140,6 +140,18 @@ static func _test_inventory_round_trip_and_schema_migration(failures: Array[Stri
 		"Snapshot atual deveria preservar inventário.",
 		failures
 	)
+	var version_two := {
+		"schema_version": 2,
+		"slot_id": "version_two_slot",
+		"world_state": {},
+		"party_state": [],
+		"inventory_state": {},
+		"decisions": {},
+		"metadata": {},
+	}
+	var version_two_migrated := SaveSnapshot.from_dict(version_two)
+	_expect(version_two_migrated.is_valid(), "Save versão 2 deveria continuar carregável.", failures)
+	_expect(version_two_migrated.missions_state.is_empty(), "Migração da versão 2 deveria iniciar missões vazias.", failures)
 
 
 static func _test_creature_persistent_state(failures: Array[String]) -> void:

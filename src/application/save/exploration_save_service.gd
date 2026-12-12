@@ -13,7 +13,8 @@ func save_position(
 	scene_path: String,
 	position: Vector2,
 	inventory_state: Dictionary = {},
-	party_state: Array[Dictionary] = []
+	party_state: Array[Dictionary] = [],
+	missions_state: Array[Dictionary] = []
 ) -> Error:
 	if _repository == null or scene_path.is_empty():
 		return ERR_INVALID_PARAMETER
@@ -26,6 +27,7 @@ func save_position(
 	snapshot.metadata = {"kind": "technical_exploration_save"}
 	snapshot.inventory_state = inventory_state.duplicate(true)
 	snapshot.party_state = party_state.duplicate(true)
+	snapshot.missions_state = missions_state.duplicate(true)
 	return _repository.save(snapshot)
 
 

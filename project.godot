@@ -12,6 +12,7 @@ config_version=5
 
 config/name="Projeto Aurora - Laboratorio"
 config/description="Fundacao tecnica do RPG 2D de criaturas. Nome e conteudo provisórios."
+config/icon="res://assets/technical/app_icon.svg"
 run/main_scene="res://src/presentation/lab/lab_world.tscn"
 config/features=PackedStringArray("4.7")
 
@@ -27,6 +28,7 @@ window/stretch/mode="canvas_items"
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
+textures/vram_compression/import_etc2_astc=true
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 environment/defaults/default_clear_color=Color(0.027, 0.043, 0.071, 1)

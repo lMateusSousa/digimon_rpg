@@ -331,7 +331,8 @@ func _autosave_after_battle() -> void:
 		scene_path,
 		position,
 		game_session.call("inventory_to_dict"),
-		game_session.call("creatures_to_array")
+		game_session.call("creatures_to_array"),
+		game_session.call("missions_to_array")
 	)
 	if error == OK:
 		log_label.text += "\nAUTOSAVE CONCLUÍDO"

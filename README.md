@@ -6,9 +6,10 @@ O projeto ainda não possui nome oficial, conteúdo canônico ou criaturas aprov
 
 ## Requisitos
 
-- Godot 4.7 ou versão 4.x compatível.
+- Godot 4.7.2.
 - Git.
 - PowerShell para o verificador local no Windows.
+- Python 3.11+ para ferramentas de dados e sprites.
 
 ## Executar
 
@@ -37,6 +38,14 @@ powershell -ExecutionPolicy Bypass -File tools/quality.ps1
 
 Python 3.11+ é necessário para a validação de dados; não é uma dependência do jogo exportado.
 
+Para gerar e verificar o APK Android debug:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools/test-android.ps1
+```
+
+O script exige Android SDK, JDK compatível e templates de exportação do Godot 4.7.2. Builds ficam em `exports/` e não são versionados.
+
 ## Organização
 
 ```text
@@ -52,6 +61,8 @@ tools/                  Scripts de desenvolvimento
 ```
 
 Consulte também [docs/ENGENHARIA.md](docs/ENGENHARIA.md) e os [ADRs](docs/adr/README.md).
+
+O estado de cada sistema está em [docs/MATRIZ_IMPLEMENTACAO.md](docs/MATRIZ_IMPLEMENTACAO.md).
 
 Leia [AGENTS.md](AGENTS.md) e [docs/GDD.md](docs/GDD.md) antes de desenvolver funcionalidades.
 

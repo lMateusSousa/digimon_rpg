@@ -1,13 +1,14 @@
 class_name SaveSnapshot
 extends RefCounted
 
-const CURRENT_SCHEMA_VERSION := 2
+const CURRENT_SCHEMA_VERSION := 3
 
 var schema_version := CURRENT_SCHEMA_VERSION
 var slot_id: StringName
 var world_state: Dictionary = {}
 var party_state: Array[Dictionary] = []
 var inventory_state: Dictionary = {}
+var missions_state: Array[Dictionary] = []
 var decisions: Dictionary = {}
 var metadata: Dictionary = {}
 
@@ -27,6 +28,7 @@ func to_dict() -> Dictionary:
 		"world_state": world_state.duplicate(true),
 		"party_state": party_state.duplicate(true),
 		"inventory_state": inventory_state.duplicate(true),
+		"missions_state": missions_state.duplicate(true),
 		"decisions": decisions.duplicate(true),
 		"metadata": metadata.duplicate(true),
 	}
@@ -39,6 +41,7 @@ static func from_dict(data: Dictionary) -> SaveSnapshot:
 	snapshot.world_state = _dictionary_or_empty(data.get("world_state"))
 	snapshot.party_state = _dictionary_array_or_empty(data.get("party_state"))
 	snapshot.inventory_state = _dictionary_or_empty(data.get("inventory_state"))
+	snapshot.missions_state = _dictionary_array_or_empty(data.get("missions_state"))
 	snapshot.decisions = _dictionary_or_empty(data.get("decisions"))
 	snapshot.metadata = _dictionary_or_empty(data.get("metadata"))
 	return snapshot

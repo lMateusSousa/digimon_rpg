@@ -26,6 +26,8 @@ Todas as mudanças relevantes serão registradas aqui. O projeto segue o formato
 - Pipeline Python para validar spritesheets e manifestos de animação.
 - IA estratégica configurável e animação automática de ação, impacto e retorno.
 - Fundação cooperativa local em memória, envelopes versionados e contrato online sem provedor definido.
+- Preset Android arm64 e verificador automatizado de exportação debug.
+- Gatilho de missão integrado à sessão e persistência de missões no save versão 3.
 - Condições de combate orientadas a dados e dano periódico no fim do turno afetado.
 - Salvamento local versionado com múltiplos slots e escrita por arquivo temporário.
 - Smoke tests headless e ferramenta PowerShell de verificação.

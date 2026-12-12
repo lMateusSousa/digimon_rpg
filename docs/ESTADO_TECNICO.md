@@ -40,6 +40,7 @@
 - Estado persistente de criatura preparado para fadiga, estresse, motivação, confiança, afeto, respeito, personalidade dinâmica e memórias individuais.
 - Equipamentos usam slots e compatibilidades definidos em dados; fabricação usa receitas atômicas com exigência opcional de oficina.
 - Missões genéricas aceitam objetivos por eventos/contadores e preservam progresso.
+- Gatilho técnico no mapa registra evento de missão; progresso integra o save versão 3 com compatibilidade anterior.
 - XP individual usa tabela configurável; treinamento aplica atributos, condição, vínculo e personalidade por políticas de eficiência orientadas a dados.
 - Seguidor técnico acompanha o jogador nas duas áreas sem definir criatura canônica.
 - Inventário visual de exploração permite usar item de condição configurável fora da batalha.
@@ -56,7 +57,7 @@
 - conteúdo canônico, criaturas e arte final;
 - crítico, precisão/esquiva e apresentação final do combate;
 - evolução, conteúdo de treinamento/equipamentos/receitas e checkpoints narrativos definitivos;
-- exportação Android e validação em dispositivo;
+- validação em dispositivo Android físico;
 - implementação real de multiplayer, convites, relay ou servidor;
 - resolução/orientação final;
 - integração opcional com ferramentas externas de arte.
@@ -66,7 +67,7 @@
 - Importação headless com Godot 4.7.2: **aprovada**.
 - Smoke test de carregamento e instanciação: **aprovado**.
 - Inspeção visual/interativa: laboratório aberto para validação do usuário.
-- Exportação Android: ainda não configurada/testada.
+- Exportação Android: APK debug arm64 gerado e assinatura v2/v3 verificada; identificador, título e ícone são técnicos/provisórios.
 - Python 3.14 instalado; testes unitários e validação de dados executados com sucesso.
 
 ## Regras técnicas temporárias

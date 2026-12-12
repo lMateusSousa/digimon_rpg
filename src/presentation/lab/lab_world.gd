@@ -10,6 +10,7 @@ const LAB_SIZE := Vector2i(1600, 900)
 @onready var interact_button: Button = $Interface/Margin/Panel/Content/Interact
 @onready var save_panel: ExplorationSavePanel = $Interface/SavePanel
 @onready var checkpoint: ExplorationCheckpoint = $TechnicalCheckpoint
+@onready var mission_trigger: MissionEventTrigger = $TechnicalMissionTrigger
 
 
 func _ready() -> void:
@@ -21,6 +22,7 @@ func _ready() -> void:
 	interact_button.pressed.connect(player.try_interact)
 	player.interaction_completed.connect(_on_interaction_completed)
 	checkpoint.save_completed.connect(_on_checkpoint_save_completed)
+	mission_trigger.event_recorded.connect(_on_mission_event_recorded)
 	queue_redraw()
 
 
@@ -39,6 +41,10 @@ func _on_checkpoint_save_completed(error: Error) -> void:
 	status_label.text = "AUTOSAVE CONCLUÍDO" if error == OK else (
 		"FALHA NO AUTOSAVE: %s" % error_string(error)
 	)
+
+
+func _on_mission_event_recorded(event_id: StringName) -> void:
+	status_label.text = "EVENTO DE MISSÃO: %s" % String(event_id)
 
 
 func _draw() -> void:

@@ -32,6 +32,13 @@ Regras autoritativas não devem ser copiadas manualmente para duas linguagens. Q
 
 Ponto de entrada local no Windows para executar verificações e localizar ferramentas instaladas.
 
+- `tools/quality.ps1`: Godot, domínio, smoke tests e validadores Python.
+- `tools/test-android.ps1`: exporta APK arm64 debug e verifica sua assinatura.
+
+## Pipeline de arte
+
+Spritesheets usam PNG transparente e manifesto `*.sprite.json`. O comando `python -m aurora_tools validate-sprites --root .` confere dimensões, quadros e animações exigidas pelo próprio manifesto, sem presumir conteúdo canônico.
+
 ## Princípios
 
 ### Domínio determinístico

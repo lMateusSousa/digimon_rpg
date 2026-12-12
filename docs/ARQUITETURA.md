@@ -46,7 +46,7 @@ presentation ──> application ──> domain
 
 ## Persistência
 
-O contrato inicial usa snapshots versionados e múltiplos slots JSON locais. A gravação passa por arquivo temporário antes da substituição do slot. Estado canônico, migrações entre versões, autosave, checkpoints narrativos e a interface de slots ainda serão implementados na fase apropriada.
+O contrato usa snapshots versionados, migração compatível, três slots manuais e autosave JSON local. A gravação passa por arquivo temporário antes da substituição do slot. A versão 3 persiste exploração, inventário, criaturas e missões. Checkpoints narrativos definitivos e política de retenção continuam pendentes.
 
 ## Conteúdo
 
