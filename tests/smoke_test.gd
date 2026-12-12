@@ -1,0 +1,63 @@
+extends SceneTree
+
+const REQUIRED_RESOURCES := [
+	"res://src/presentation/lab/lab_world.tscn",
+	"res://src/domain/combat/combatant_stats.gd",
+	"res://src/domain/combat/combat_attribute.gd",
+	"res://src/domain/combat/damage_formula.gd",
+	"res://src/domain/combat/action_resolver.gd",
+	"res://src/domain/combat/simple_battle_ai.gd",
+	"res://src/domain/combat/status_collection.gd",
+	"res://src/domain/combat/status_application_definition.gd",
+	"res://src/application/save/save_snapshot.gd",
+	"res://src/infrastructure/persistence/local_json_save_repository.gd",
+	"res://src/domain/combat/combatant_state.gd",
+	"res://src/domain/combat/battle_roster.gd",
+	"res://src/domain/combat/turn_cycle.gd",
+	"res://src/domain/combat/technique_definition.gd",
+	"res://src/infrastructure/network/offline_session_transport.gd",
+]
+
+
+func _init() -> void:
+	var failures: Array[String] = []
+	var loaded_resources: Dictionary[String, Resource] = {}
+	for path in REQUIRED_RESOURCES:
+		var resource := load(path)
+		if resource == null:
+			failures.append("Não foi possível carregar: %s" % path)
+		elif resource is GDScript and not (resource as GDScript).can_instantiate():
+			failures.append("O script não compilou: %s" % path)
+		else:
+			loaded_resources[path] = resource
+
+	var scene := load("res://src/presentation/lab/lab_world.tscn") as PackedScene
+	if scene != null:
+		var instance := scene.instantiate()
+		if instance == null:
+			failures.append("A cena de laboratório não pôde ser instanciada.")
+		else:
+			instance.free()
+
+	var mechanics_suite := load("res://tests/domain/combat_mechanics_test.gd")
+	if mechanics_suite == null or not mechanics_suite.can_instantiate():
+		failures.append("A suíte de mecânicas de combate não compilou.")
+	else:
+		var mechanics_failures: Array[String] = mechanics_suite.run()
+		failures.append_array(mechanics_failures)
+
+	var save_suite := load("res://tests/domain/save_system_test.gd")
+	if save_suite == null or not save_suite.can_instantiate():
+		failures.append("A suíte de salvamento não compilou.")
+	else:
+		var save_failures: Array[String] = save_suite.run()
+		failures.append_array(save_failures)
+
+	if failures.is_empty():
+		print("SMOKE TEST: OK")
+		quit(0)
+	else:
+		for failure in failures:
+			push_error(failure)
+		quit(1)
+

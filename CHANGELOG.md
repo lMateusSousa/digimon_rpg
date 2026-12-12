@@ -1,0 +1,24 @@
+# Changelog
+
+Todas as mudanças relevantes serão registradas aqui. O projeto segue o formato de [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) e adotará versionamento semântico quando houver a primeira versão distribuível.
+
+## [Unreleased]
+
+### Added
+
+- Reconstrução integral do GDD e das decisões aprovadas.
+- Fundação Godot 4 em arquitetura por camadas.
+- Laboratório offline com movimentação placeholder.
+- Núcleo determinístico de turnos, HP, MP, técnicas e recargas.
+- Triângulo Vacina > Vírus > Informação > Vacina com modificadores 120/100/80%.
+- Fórmulas de dano físico e especial, defesa, IA provisória e seleção de alvos por mouse/toque.
+- Condições de combate orientadas a dados e dano periódico no fim do turno afetado.
+- Salvamento local versionado com múltiplos slots e escrita por arquivo temporário.
+- Smoke tests headless e ferramenta PowerShell de verificação.
+- Estrutura Python para validação de dados do projeto.
+
+### Pending
+
+- Identidade Git local para criar o primeiro commit.
+- Definições de crítico, precisão/esquiva, desempate e ciclo definitivo de recarga.
+

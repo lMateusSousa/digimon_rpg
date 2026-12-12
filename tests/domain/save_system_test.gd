@@ -1,0 +1,59 @@
+class_name SaveSystemTest
+extends RefCounted
+
+
+static func run() -> Array[String]:
+	var failures: Array[String] = []
+	_test_snapshot_round_trip(failures)
+	_test_local_repository(failures)
+	return failures
+
+
+static func _expect(condition: bool, message: String, failures: Array[String]) -> void:
+	if not condition:
+		failures.append(message)
+
+
+static func _json_normalized(value: Variant) -> Variant:
+	return JSON.parse_string(JSON.stringify(value))
+
+
+static func _snapshot(slot_id: StringName) -> SaveSnapshot:
+	var snapshot := SaveSnapshot.new()
+	snapshot.slot_id = slot_id
+	snapshot.world_state = {"technical_map": "lab", "position": [12, 34]}
+	snapshot.party_state = [{"id": "technical_actor", "hp": 75, "mp": 10}]
+	snapshot.decisions = {"technical_flag": true}
+	snapshot.metadata = {"label": "Test Slot"}
+	return snapshot
+
+
+static func _test_snapshot_round_trip(failures: Array[String]) -> void:
+	var original := _snapshot(&"slot_test")
+	var restored := SaveSnapshot.from_dict(original.to_dict())
+	_expect(restored.is_valid(), "Snapshot restaurado deveria ser válido.", failures)
+	_expect(restored.slot_id == original.slot_id, "Slot deveria sobreviver ao round-trip.", failures)
+	_expect(restored.world_state == original.world_state, "Estado do mundo deveria sobreviver ao round-trip.", failures)
+	_expect(restored.party_state == original.party_state, "Estado do grupo deveria sobreviver ao round-trip.", failures)
+
+
+static func _test_local_repository(failures: Array[String]) -> void:
+	var test_directory := "user://aurora_automated_tests/saves"
+	var repository := LocalJsonSaveRepository.new(test_directory)
+	var snapshot := _snapshot(&"slot_repository_test")
+	var save_error := repository.save(snapshot)
+	_expect(save_error == OK, "Repositório local deveria salvar snapshot válido.", failures)
+	var loaded := repository.load_slot(snapshot.slot_id)
+	_expect(loaded.succeeded(), "Repositório local deveria carregar slot salvo.", failures)
+	if loaded.succeeded():
+		_expect(
+			loaded.snapshot.world_state == _json_normalized(snapshot.world_state),
+			"Save carregado deveria preservar dados JSON.",
+			failures
+		)
+	_expect(repository.list_slots().has(snapshot.slot_id), "Listagem deveria incluir slot salvo.", failures)
+	_expect(repository.delete_slot(snapshot.slot_id) == OK, "Slot de teste deveria ser excluído.", failures)
+	var absolute_directory := ProjectSettings.globalize_path(test_directory)
+	DirAccess.remove_absolute(absolute_directory)
+	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://aurora_automated_tests"))
+

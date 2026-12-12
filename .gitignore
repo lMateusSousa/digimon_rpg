@@ -1,0 +1,33 @@
+# Godot 4
+.godot/
+*.tmp
+
+# Exported builds
+builds/
+exports/
+
+# Local/editor files
+.vscode/
+.idea/
+*.log
+
+# Python tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+dist/
+*.egg-info/
+
+# Operating systems
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local secrets and environment overrides
+.env
+.env.*
+!.env.example
+
