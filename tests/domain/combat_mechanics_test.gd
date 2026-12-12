@@ -18,6 +18,8 @@ static func run() -> Array[String]:
 	_test_technique_applies_configured_status(failures)
 	_test_battle_outcome(failures)
 	_test_deterministic_battle_report(failures)
+	_test_battle_item_and_inventory(failures)
+	_test_complete_battle_flow(failures)
 	return failures
 
 
@@ -320,4 +322,51 @@ static func _test_deterministic_battle_report(failures: Array[String]) -> void:
 		"Relatório serializado deveria ter estrutura estável.",
 		failures
 	)
+
+
+static func _test_battle_item_and_inventory(failures: Array[String]) -> void:
+	var actor := _combatant(&"item_actor", 0, 0, 0)
+	var target := _combatant(&"item_target", 0, 1, 1)
+	target.receive_exact_damage(30)
+	target.current_mp = 5
+	var item := BattleItemDefinition.new()
+	item.id = &"technical_recovery_item"
+	item.hp_restore = 20
+	item.mp_restore = 7
+	var inventory := BattleItemInventory.new()
+	_expect(inventory.add(item.id, 2) == OK, "Inventário deveria aceitar item válido.", failures)
+	var result := ActionResolver.new().use_item(actor, target, item)
+	_expect(result.succeeded, "Item de recuperação deveria ser utilizável em aliado ferido.", failures)
+	_expect(result.restored_hp == 20 and result.restored_mp == 7, "Item deveria informar recuperação aplicada.", failures)
+	_expect(inventory.consume(item.id) == OK, "Uso válido deveria permitir consumo do item.", failures)
+	_expect(inventory.quantity(item.id) == 1, "Inventário deveria reduzir a quantidade consumida.", failures)
+
+
+static func _test_complete_battle_flow(failures: Array[String]) -> void:
+	var roster := BattleRoster.new()
+	var side_zero := _combatant(&"full_battle_side_zero", 0, 0, 0, 10)
+	var side_one := _combatant(&"full_battle_side_one", 1, 0, 1, 5)
+	roster.add(side_zero)
+	roster.add(side_one)
+	var cycle := TurnCycle.new()
+	var resolver := ActionResolver.new()
+	var report := BattleReport.new()
+	var action_limit := 20
+	while not BattleOutcome.evaluate(roster).is_finished() and action_limit > 0:
+		cycle.begin_round(roster)
+		while cycle.has_pending_actors() and not BattleOutcome.evaluate(roster).is_finished():
+			var actor := cycle.next_actor()
+			if actor == null:
+				break
+			actor.begin_turn()
+			var target := roster.first_living_opponent(actor.side_id)
+			var action := resolver.attack(actor, target, 20, DamageType.Kind.PHYSICAL)
+			var end_turn := actor.end_turn()
+			report.record_action(cycle.round_number, action, end_turn)
+			action_limit -= 1
+	var outcome := BattleOutcome.evaluate(roster)
+	_expect(outcome.state == BattleOutcome.State.WON, "Batalha simulada deveria terminar com vencedor.", failures)
+	_expect(outcome.winner_side_id == 0, "Combatente mais rápido deveria vencer a simulação estável.", failures)
+	_expect(action_limit > 0, "Batalha simulada excedeu o limite de segurança.", failures)
+	_expect(report.entry_count() > 0, "Batalha completa deveria produzir relatório de ações.", failures)
 

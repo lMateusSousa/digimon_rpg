@@ -9,6 +9,9 @@ var action_label: String
 var applied_damage := 0
 var target_defeated := false
 var applied_status_ids: Array[StringName] = []
+var restored_hp := 0
+var restored_mp := 0
+var removed_status_ids: Array[StringName] = []
 var end_turn_damage := 0
 var actor_defeated_by_status := false
 
@@ -28,6 +31,9 @@ static func from_results(
 	entry.applied_damage = action.applied_damage
 	entry.target_defeated = action.target_defeated
 	entry.applied_status_ids = action.applied_status_ids.duplicate()
+	entry.restored_hp = action.restored_hp
+	entry.restored_mp = action.restored_mp
+	entry.removed_status_ids = action.removed_status_ids.duplicate()
 	if end_turn != null:
 		entry.end_turn_damage = end_turn.applied_damage
 		entry.actor_defeated_by_status = end_turn.combatant_defeated
@@ -44,6 +50,11 @@ func to_dict() -> Dictionary:
 		"applied_damage": applied_damage,
 		"target_defeated": target_defeated,
 		"applied_status_ids": applied_status_ids.map(
+			func(status_id: StringName) -> String: return String(status_id)
+		),
+		"restored_hp": restored_hp,
+		"restored_mp": restored_mp,
+		"removed_status_ids": removed_status_ids.map(
 			func(status_id: StringName) -> String: return String(status_id)
 		),
 		"end_turn_damage": end_turn_damage,

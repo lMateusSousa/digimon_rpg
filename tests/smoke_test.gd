@@ -6,6 +6,8 @@ const REQUIRED_RESOURCES := [
 	"res://src/domain/combat/combat_attribute.gd",
 	"res://src/domain/combat/damage_formula.gd",
 	"res://src/domain/combat/action_resolver.gd",
+	"res://src/domain/combat/battle_item_definition.gd",
+	"res://src/domain/combat/battle_item_inventory.gd",
 	"res://src/domain/combat/simple_battle_ai.gd",
 	"res://src/domain/combat/status_collection.gd",
 	"res://src/domain/combat/status_application_definition.gd",

@@ -12,8 +12,10 @@
 - Núcleo inicial de combate: elencos de 1–4 por lado, estado de HP/MP, técnicas com custo/recarga, ordem por Velocidade e ciclo de rodadas.
 - Testes de limite do elenco, iniciativa, remoção de derrotados, MP, recarga e recuperação.
 - Resultado explícito de batalha e relatório determinístico serializável de todas as ações resolvidas.
+- Teste de integração simula uma batalha completa até a vitória e verifica o relatório produzido.
 - Simulador visual de ordem de turnos integrado ao laboratório.
 - Laboratório de batalha por turnos com botões clicáveis/toque: Atacar, Técnica e Defender; ações ofensivas exigem seleção explícita do alvo pelo mouse ou toque.
+- Ação Item com seleção de aliado, recuperação configurável de HP/MP e quantidade consumível no laboratório.
 - Rodadas avançam automaticamente no laboratório; toda a batalha pode ser operada somente por mouse ou toque.
 - Atalhos `J`, `K` e `L` permanecem apenas como conveniência de desenvolvimento.
 - Lado adversário executa turnos automaticamente com estratégia determinística provisória: prioriza alvo mais vulnerável e técnica de maior dano disponível.

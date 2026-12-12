@@ -10,6 +10,9 @@ var damage: DamageResult
 var applied_damage := 0
 var target_defeated := false
 var applied_status_ids: Array[StringName] = []
+var restored_hp := 0
+var restored_mp := 0
+var removed_status_ids: Array[StringName] = []
 
 
 static func failure(action_error: Error, label: String) -> ActionResult:

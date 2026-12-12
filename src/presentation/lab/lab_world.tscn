@@ -96,7 +96,7 @@ anchor_right = 1.0
 offset_left = -410.0
 offset_top = 20.0
 offset_right = -20.0
-offset_bottom = 430.0
+offset_bottom = 560.0
 grow_horizontal = 0
 
 [node name="Panel" type="PanelContainer" parent="Interface/BattleMargin"]
@@ -131,9 +131,10 @@ layout_mode = 2
 text = "ESCOLHA UMA AÇÃO"
 autowrap_mode = 2
 
-[node name="Actions" type="HBoxContainer" parent="Interface/BattleMargin/Panel/Content"]
+[node name="Actions" type="GridContainer" parent="Interface/BattleMargin/Panel/Content"]
 layout_mode = 2
 theme_override_constants/separation = 8
+columns = 2
 
 [node name="Attack" type="Button" parent="Interface/BattleMargin/Panel/Content/Actions"]
 custom_minimum_size = Vector2(110, 52)
@@ -149,6 +150,11 @@ text = "TÉCNICA"
 custom_minimum_size = Vector2(110, 52)
 layout_mode = 2
 text = "DEFENDER"
+
+[node name="Item" type="Button" parent="Interface/BattleMargin/Panel/Content/Actions"]
+custom_minimum_size = Vector2(130, 52)
+layout_mode = 2
+text = "ITEM"
 
 [node name="TargetTitle" type="Label" parent="Interface/BattleMargin/Panel/Content"]
 visible = false

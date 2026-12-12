@@ -46,6 +46,37 @@ func defend(actor: CombatantState) -> ActionResult:
 	return result
 
 
+func use_item(
+	actor: CombatantState,
+	target: CombatantState,
+	item: BattleItemDefinition
+) -> ActionResult:
+	if (
+		actor == null
+		or target == null
+		or item == null
+		or not actor.is_alive()
+		or not target.is_alive()
+		or not item.is_valid()
+	):
+		return ActionResult.failure(ERR_INVALID_PARAMETER, "ITEM")
+	var can_restore_hp := item.hp_restore > 0 and target.current_hp < target.stats.max_hp
+	var can_restore_mp := item.mp_restore > 0 and target.current_mp < target.stats.max_mp
+	var can_purify := item.purifies_statuses and not target.statuses.active_ids().is_empty()
+	if not can_restore_hp and not can_restore_mp and not can_purify:
+		return ActionResult.failure(ERR_UNAVAILABLE, "ITEM")
+	var result := ActionResult.new()
+	result.succeeded = true
+	result.actor_id = actor.id
+	result.target_id = target.id
+	result.action_label = "ITEM"
+	result.restored_hp = target.restore_hp(item.hp_restore)
+	result.restored_mp = target.restore_mp(item.mp_restore)
+	if item.purifies_statuses:
+		result.removed_status_ids = target.statuses.purify()
+	return result
+
+
 func _resolve_damage(
 	actor: CombatantState,
 	target: CombatantState,

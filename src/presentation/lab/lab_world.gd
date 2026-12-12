@@ -12,6 +12,7 @@ const LAB_SIZE := Vector2i(1600, 900)
 @onready var attack_button: Button = $Interface/BattleMargin/Panel/Content/Actions/Attack
 @onready var technique_button: Button = $Interface/BattleMargin/Panel/Content/Actions/Technique
 @onready var defend_button: Button = $Interface/BattleMargin/Panel/Content/Actions/Defend
+@onready var item_button: Button = $Interface/BattleMargin/Panel/Content/Actions/Item
 @onready var target_title: Label = $Interface/BattleMargin/Panel/Content/TargetTitle
 @onready var target_buttons: HBoxContainer = $Interface/BattleMargin/Panel/Content/Targets
 
@@ -22,6 +23,8 @@ var lab_action_resolver := ActionResolver.new(50)
 var lab_enemy_ai := SimpleBattleAi.new()
 var lab_technique := TechniqueDefinition.new()
 var lab_burn := StatusDefinition.new()
+var lab_item := BattleItemDefinition.new()
+var lab_item_inventory := BattleItemInventory.new()
 var lab_battle_report := BattleReport.new()
 var lab_active_actor: CombatantState
 var lab_pending_action: StringName
@@ -38,6 +41,7 @@ func _ready() -> void:
 	attack_button.pressed.connect(_choose_lab_attack)
 	technique_button.pressed.connect(_choose_lab_technique)
 	defend_button.pressed.connect(_perform_lab_defend)
+	item_button.pressed.connect(_choose_lab_item)
 	queue_redraw()
 
 
@@ -99,6 +103,10 @@ func _setup_combat_lab() -> void:
 	burn_application.status = lab_burn
 	burn_application.chance_percent = 100
 	lab_technique.status_applications = [burn_application]
+	lab_item.id = &"item_recuperacao_teste"
+	lab_item.hp_restore = 25
+	lab_item.mp_restore = 10
+	lab_item_inventory.add(lab_item.id, 2)
 	_start_lab_round()
 
 
@@ -223,13 +231,30 @@ func _perform_lab_defend() -> void:
 	_finish_lab_action(lab_action_resolver.defend(lab_active_actor))
 
 
+func _choose_lab_item() -> void:
+	if not _ensure_active_lab_actor():
+		return
+	if lab_item_inventory.quantity(lab_item.id) <= 0:
+		combat_log_label.text = "SEM ITENS DE TESTE"
+		return
+	lab_pending_action = &"item"
+	_show_target_buttons()
+	combat_log_label.text = "ITEM SELECIONADO\nCLIQUE EM UM ALIADO"
+
+
 func _show_target_buttons() -> void:
 	_clear_target_buttons()
 	if lab_active_actor == null:
 		return
 	target_title.visible = true
 	for combatant in lab_roster.all():
-		if combatant.side_id == lab_active_actor.side_id or not combatant.is_alive():
+		var targets_allies := lab_pending_action == &"item"
+		var wrong_side := (
+			combatant.side_id != lab_active_actor.side_id
+			if targets_allies
+			else combatant.side_id == lab_active_actor.side_id
+		)
+		if wrong_side or not combatant.is_alive():
 			continue
 		var button := Button.new()
 		button.text = "%s  [%s]\nHP %d/%d" % [
@@ -255,7 +280,11 @@ func _on_lab_target_selected(target_id: StringName) -> void:
 		return
 	var target := lab_roster.find(target_id)
 	var result: ActionResult
-	if lab_pending_action == &"technique":
+	if lab_pending_action == &"item":
+		result = lab_action_resolver.use_item(lab_active_actor, target, lab_item)
+		if result.succeeded:
+			lab_item_inventory.consume(lab_item.id)
+	elif lab_pending_action == &"technique":
 		result = lab_action_resolver.use_technique(lab_active_actor, target, lab_technique)
 	else:
 		result = lab_action_resolver.attack(lab_active_actor, target, 10, DamageType.Kind.PHYSICAL)
@@ -273,6 +302,8 @@ func _update_action_buttons() -> void:
 	attack_button.disabled = not has_actor
 	defend_button.disabled = not has_actor
 	technique_button.disabled = not has_actor or not lab_active_actor.can_use(lab_technique)
+	item_button.disabled = not has_actor or lab_item_inventory.quantity(lab_item.id) <= 0
+	item_button.text = "ITEM\nQTD %d" % lab_item_inventory.quantity(lab_item.id)
 	if has_actor:
 		technique_button.text = "TÉCNICA\nMP %d • REC %d" % [
 			lab_technique.mp_cost,
@@ -288,6 +319,12 @@ func _finish_lab_action(result: ActionResult) -> void:
 		return
 	if result.damage == null:
 		combat_log_label.text = "%s USOU %s" % [String(result.actor_id), result.action_label]
+		if result.restored_hp > 0:
+			combat_log_label.text += "\nHP RECUPERADO: %d" % result.restored_hp
+		if result.restored_mp > 0:
+			combat_log_label.text += "\nMP RECUPERADO: %d" % result.restored_mp
+		if not result.removed_status_ids.is_empty():
+			combat_log_label.text += "\nSTATUS REMOVIDOS: %d" % result.removed_status_ids.size()
 	else:
 		combat_log_label.text = "%s → %s\n%s: %d DANO  ATRIBUTO %d%%" % [
 			String(result.actor_id),
