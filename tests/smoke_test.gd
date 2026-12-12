@@ -20,6 +20,7 @@ const REQUIRED_RESOURCES := [
 	"res://src/application/save/save_snapshot.gd",
 	"res://src/application/save/exploration_save_service.gd",
 	"res://src/presentation/save/exploration_save_panel.tscn",
+	"res://src/presentation/save/exploration_checkpoint.gd",
 	"res://src/infrastructure/persistence/local_json_save_repository.gd",
 	"res://src/domain/combat/combatant_state.gd",
 	"res://src/domain/combat/battle_roster.gd",

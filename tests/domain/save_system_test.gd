@@ -7,6 +7,7 @@ static func run() -> Array[String]:
 	_test_snapshot_round_trip(failures)
 	_test_local_repository(failures)
 	_test_exploration_save_service(failures)
+	_test_autosave_uses_independent_slot(failures)
 	return failures
 
 
@@ -85,4 +86,27 @@ static func _test_exploration_save_service(failures: Array[String]) -> void:
 	repository.delete_slot(&"slot_1")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(test_directory))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://aurora_exploration_save_tests"))
+
+
+static func _test_autosave_uses_independent_slot(failures: Array[String]) -> void:
+	var test_directory := "user://aurora_autosave_tests/saves"
+	var repository := LocalJsonSaveRepository.new(test_directory)
+	var service := ExplorationSaveService.new(repository)
+	service.save_position(&"slot_1", "res://manual_scene.tscn", Vector2.ONE)
+	service.save_position(&"autosave", "res://checkpoint_scene.tscn", Vector2(2, 3))
+	_expect(
+		repository.list_slots().has(&"slot_1") and repository.list_slots().has(&"autosave"),
+		"Autosave deveria coexistir com slots manuais.",
+		failures
+	)
+	_expect(
+		ExplorationSaveService.read_scene_path(service.load_position(&"slot_1").snapshot)
+		== "res://manual_scene.tscn",
+		"Autosave não deveria sobrescrever save manual.",
+		failures
+	)
+	repository.delete_slot(&"slot_1")
+	repository.delete_slot(&"autosave")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(test_directory))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://aurora_autosave_tests"))
 

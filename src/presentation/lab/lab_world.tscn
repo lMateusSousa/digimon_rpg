@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://src/presentation/lab/lab_world.gd" id="1_world"]
 [ext_resource type="Script" path="res://src/presentation/exploration/lab_player.gd" id="2_player"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://src/presentation/exploration/area_transition.gd" id="4_transition"]
 [ext_resource type="Script" path="res://src/presentation/exploration/battle_encounter_trigger.gd" id="5_encounter"]
 [ext_resource type="PackedScene" path="res://src/presentation/save/exploration_save_panel.tscn" id="6_save"]
+[ext_resource type="Script" path="res://src/presentation/save/exploration_checkpoint.gd" id="7_checkpoint"]
 
 [sub_resource type="CircleShape2D" id="CircleShape_player"]
 radius = 16.0
@@ -21,6 +22,9 @@ size = Vector2(56, 100)
 
 [sub_resource type="CircleShape2D" id="CircleShape_encounter"]
 radius = 34.0
+
+[sub_resource type="CircleShape2D" id="CircleShape_checkpoint"]
+radius = 32.0
 
 [sub_resource type="StyleBoxFlat" id="Style_panel"]
 bg_color = Color(0.035, 0.071, 0.118, 0.94)
@@ -88,6 +92,13 @@ return_position = Vector2(1000, 450)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BattleEncounter"]
 shape = SubResource("CircleShape_encounter")
+
+[node name="TechnicalCheckpoint" type="Area2D" parent="."]
+position = Vector2(850, 650)
+script = ExtResource("7_checkpoint")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TechnicalCheckpoint"]
+shape = SubResource("CircleShape_checkpoint")
 
 [node name="Interface" type="CanvasLayer" parent="."]
 

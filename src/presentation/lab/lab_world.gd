@@ -9,6 +9,7 @@ const LAB_SIZE := Vector2i(1600, 900)
 @onready var status_label: Label = $Interface/Margin/Panel/Content/Status
 @onready var interact_button: Button = $Interface/Margin/Panel/Content/Interact
 @onready var save_panel: ExplorationSavePanel = $Interface/SavePanel
+@onready var checkpoint: ExplorationCheckpoint = $TechnicalCheckpoint
 
 
 func _ready() -> void:
@@ -19,6 +20,7 @@ func _ready() -> void:
 	save_panel.configure(player, scene_file_path)
 	interact_button.pressed.connect(player.try_interact)
 	player.interaction_completed.connect(_on_interaction_completed)
+	checkpoint.save_completed.connect(_on_checkpoint_save_completed)
 	queue_redraw()
 
 
@@ -31,6 +33,12 @@ func _process(_delta: float) -> void:
 
 func _on_interaction_completed(response: String) -> void:
 	status_label.text = response
+
+
+func _on_checkpoint_save_completed(error: Error) -> void:
+	status_label.text = "AUTOSAVE CONCLUÍDO" if error == OK else (
+		"FALHA NO AUTOSAVE: %s" % error_string(error)
+	)
 
 
 func _draw() -> void:

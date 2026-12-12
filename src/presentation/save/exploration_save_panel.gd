@@ -14,6 +14,7 @@ var _service := ExplorationSaveService.new(LocalJsonSaveRepository.new())
 func _ready() -> void:
 	for index in 3:
 		slot_selector.add_item("SLOT %d" % (index + 1))
+	slot_selector.add_item("AUTOSAVE")
 	slot_selector.item_selected.connect(_on_slot_selected)
 	save_button.pressed.connect(_save_selected_slot)
 	load_button.pressed.connect(_load_selected_slot)
@@ -27,6 +28,8 @@ func configure(player: LabPlayer, scene_path: String) -> void:
 
 
 func _selected_slot_id() -> StringName:
+	if slot_selector.selected == 3:
+		return ExplorationCheckpoint.AUTOSAVE_SLOT
 	return StringName("slot_%d" % (slot_selector.selected + 1))
 
 
@@ -36,6 +39,9 @@ func _on_slot_selected(_index: int) -> void:
 
 
 func _save_selected_slot() -> void:
+	if _selected_slot_id() == ExplorationCheckpoint.AUTOSAVE_SLOT:
+		status_label.text = "AUTOSAVE É AUTOMÁTICO"
+		return
 	if _player == null or _scene_path.is_empty():
 		status_label.text = "EXPLORAÇÃO INDISPONÍVEL"
 		return
@@ -69,5 +75,9 @@ func _load_selected_slot() -> void:
 func _refresh_buttons() -> void:
 	if not is_node_ready():
 		return
-	save_button.disabled = _player == null or _scene_path.is_empty()
+	save_button.disabled = (
+		_player == null
+		or _scene_path.is_empty()
+		or _selected_slot_id() == ExplorationCheckpoint.AUTOSAVE_SLOT
+	)
 	load_button.disabled = not _service.available_slots().has(_selected_slot_id())
