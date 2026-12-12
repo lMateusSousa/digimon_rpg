@@ -63,6 +63,12 @@ const REQUIRED_RESOURCES := [
 	"res://src/domain/combat/turn_cycle.gd",
 	"res://src/domain/combat/technique_definition.gd",
 	"res://src/infrastructure/network/offline_session_transport.gd",
+	"res://src/application/multiplayer/network_envelope.gd",
+	"res://src/application/multiplayer/session_participant.gd",
+	"res://src/application/multiplayer/session_roster.gd",
+	"res://src/infrastructure/network/local_session_hub.gd",
+	"res://src/infrastructure/network/in_memory_session_transport.gd",
+	"res://src/infrastructure/network/online_session_connector.gd",
 ]
 
 
@@ -109,6 +115,13 @@ func _init() -> void:
 	else:
 		var gameplay_failures: Array[String] = gameplay_suite.run()
 		failures.append_array(gameplay_failures)
+
+	var network_suite := load("res://tests/domain/network_foundation_test.gd")
+	if network_suite == null or not network_suite.can_instantiate():
+		failures.append("A suíte de fundação de rede não compilou.")
+	else:
+		var network_failures: Array[String] = network_suite.run()
+		failures.append_array(network_failures)
 
 	if failures.is_empty():
 		print("SMOKE TEST: OK")

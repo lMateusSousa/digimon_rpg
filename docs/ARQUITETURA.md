@@ -42,6 +42,8 @@ presentation ──> application ──> domain
 
 `SessionTransport` é um ponto de extensão, não uma arquitetura online definida. `OfflineSessionTransport` garante que o jogo local não dependa de servidor. Autoridade, relay, convites, reconexão e persistência cooperativa continuam pendentes.
 
+`LocalSessionHub` e `InMemorySessionTransport` exercitam até quatro participantes no mesmo processo e validam envelopes versionados. São infraestrutura de teste, não uma escolha de topologia online. `OnlineSessionConnector` permanece indisponível até a aprovação de provedor, autoridade e política de persistência.
+
 ## Persistência
 
 O contrato inicial usa snapshots versionados e múltiplos slots JSON locais. A gravação passa por arquivo temporário antes da substituição do slot. Estado canônico, migrações entre versões, autosave, checkpoints narrativos e a interface de slots ainda serão implementados na fase apropriada.

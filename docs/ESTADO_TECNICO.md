@@ -13,6 +13,8 @@
 - Entrada desacoplada do controlador para futuro joystick virtual.
 - Joystick virtual de toque/mouse alimenta as mesmas ações de movimento do teclado, sem acoplar o personagem ao dispositivo.
 - Contrato de transporte e implementação offline.
+- Hub cooperativo em memória testa quatro participantes, entrada/saída e entrega de comandos versionados sem definir autoridade final.
+- Conector online abstrato reserva criação/entrada por convite sem escolher provedor, relay ou modelo P2P.
 - Estrutura em camadas e smoke test headless.
 - Núcleo inicial de combate: elencos de 1–4 por lado, estado de HP/MP, técnicas com custo/recarga, ordem por Velocidade e ciclo de rodadas.
 - Testes de limite do elenco, iniciativa, remoção de derrotados, MP, recarga e recuperação.
@@ -55,7 +57,7 @@
 - crítico, precisão/esquiva e apresentação final do combate;
 - evolução, conteúdo de treinamento/equipamentos/receitas e checkpoints narrativos definitivos;
 - exportação Android e validação em dispositivo;
-- multiplayer, convites, relay ou servidor;
+- implementação real de multiplayer, convites, relay ou servidor;
 - resolução/orientação final;
 - integração opcional com ferramentas externas de arte.
 
