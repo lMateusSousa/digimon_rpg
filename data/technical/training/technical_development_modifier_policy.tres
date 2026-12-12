@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DevelopmentModifierPolicy" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/domain/training/development_modifier_policy.gd" id="1_policy"]
+
+[resource]
+script = ExtResource("1_policy")
+base_percent = 100
+minimum_percent = 25
+maximum_percent = 150
+fatigue_weight = 5
+stress_weight = 5
+motivation_weight = 5
+trust_weight = 2
+affection_weight = 2
+respect_weight = 2

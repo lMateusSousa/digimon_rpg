@@ -11,6 +11,8 @@ const LAB_SIZE := Vector2i(1600, 900)
 @onready var save_panel: ExplorationSavePanel = $Interface/SavePanel
 @onready var checkpoint: ExplorationCheckpoint = $TechnicalCheckpoint
 @onready var mission_trigger: MissionEventTrigger = $TechnicalMissionTrigger
+@onready var training_station: TrainingStation = $TechnicalTrainingStation
+@onready var training_panel: TrainingPanel = $Interface/TrainingPanel
 
 
 func _ready() -> void:
@@ -23,6 +25,9 @@ func _ready() -> void:
 	player.interaction_completed.connect(_on_interaction_completed)
 	checkpoint.save_completed.connect(_on_checkpoint_save_completed)
 	mission_trigger.event_recorded.connect(_on_mission_event_recorded)
+	training_station.station_requested.connect(_on_training_station_requested)
+	training_panel.status_changed.connect(_on_training_status_changed)
+	training_panel.closed.connect(_on_training_panel_closed)
 	queue_redraw()
 
 
@@ -45,6 +50,20 @@ func _on_checkpoint_save_completed(error: Error) -> void:
 
 func _on_mission_event_recorded(event_id: StringName) -> void:
 	status_label.text = "EVENTO DE MISSÃO: %s" % String(event_id)
+
+
+func _on_training_station_requested() -> void:
+	training_panel.open()
+	player.set_physics_process(false)
+	player.velocity = Vector2.ZERO
+
+
+func _on_training_status_changed(message: String) -> void:
+	status_label.text = message
+
+
+func _on_training_panel_closed() -> void:
+	player.set_physics_process(true)
 
 
 func _draw() -> void:

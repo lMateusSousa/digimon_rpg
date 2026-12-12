@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=23 format=3]
 
 [ext_resource type="Script" path="res://src/presentation/lab/lab_world.gd" id="1_world"]
 [ext_resource type="Script" path="res://src/presentation/exploration/lab_player.gd" id="2_player"]
@@ -11,6 +11,8 @@
 [ext_resource type="PackedScene" path="res://src/presentation/inventory/inventory_panel.tscn" id="9_inventory"]
 [ext_resource type="PackedScene" path="res://src/presentation/input/virtual_joystick.tscn" id="10_joystick"]
 [ext_resource type="Script" path="res://src/presentation/missions/mission_event_trigger.gd" id="11_mission"]
+[ext_resource type="Script" path="res://src/presentation/training/training_station.gd" id="12_training_station"]
+[ext_resource type="PackedScene" path="res://src/presentation/training/training_panel.tscn" id="13_training_panel"]
 
 [sub_resource type="CircleShape2D" id="CircleShape_player"]
 radius = 16.0
@@ -32,6 +34,9 @@ radius = 32.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape_mission"]
 size = Vector2(56, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape_training"]
+size = Vector2(64, 64)
 
 [sub_resource type="StyleBoxFlat" id="Style_panel"]
 bg_color = Color(0.035, 0.071, 0.118, 0.94)
@@ -119,6 +124,13 @@ script = ExtResource("11_mission")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TechnicalMissionTrigger"]
 shape = SubResource("RectangleShape_mission")
 
+[node name="TechnicalTrainingStation" type="Area2D" parent="."]
+position = Vector2(350, 450)
+script = ExtResource("12_training_station")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TechnicalTrainingStation"]
+shape = SubResource("RectangleShape_training")
+
 [node name="Interface" type="CanvasLayer" parent="."]
 
 [node name="SavePanel" parent="Interface" instance=ExtResource("6_save")]
@@ -138,6 +150,12 @@ offset_left = 28.0
 offset_top = 490.0
 offset_right = 156.0
 offset_bottom = 618.0
+
+[node name="TrainingPanel" parent="Interface" instance=ExtResource("13_training_panel")]
+offset_left = 326.0
+offset_top = 130.0
+offset_right = 826.0
+offset_bottom = 500.0
 
 [node name="Margin" type="MarginContainer" parent="Interface"]
 anchors_preset = 15

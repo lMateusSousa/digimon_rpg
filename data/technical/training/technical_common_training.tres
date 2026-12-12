@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="TrainingDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/domain/training/training_definition.gd" id="1_training"]
+
+[resource]
+script = ExtResource("1_training")
+id = &"technical_common_training"
+attribute_gains = {"technical_power": 4}
+fatigue_delta = 2
+stress_delta = 1
+respect_delta = 1
+xp_award = 5

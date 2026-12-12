@@ -43,6 +43,7 @@
 - Gatilho técnico no mapa registra evento de missão; progresso integra o save versão 3 com compatibilidade anterior.
 - XP individual usa tabela configurável; treinamento aplica atributos, condição, vínculo e personalidade por políticas de eficiência orientadas a dados.
 - Batalhas distribuem XP individual por participação auditável; ação, dano, suporte, defesa, derrota de alvo e vitória possuem pesos configuráveis, e o resultado é persistido antes do autosave.
+- Estação técnica no mapa permite selecionar cada criatura, executar uma atividade comum ou descanso e acompanhar condição, vínculo, XP, nível, eficiência e ganhos treinados; definições e pesos vivem em recursos de dados.
 - Seguidor técnico acompanha o jogador nas duas áreas sem definir criatura canônica.
 - Inventário visual de exploração permite usar item de condição configurável fora da batalha.
 - Encerramento da batalha técnica grava autosave antes do retorno à exploração.

@@ -24,8 +24,12 @@ var burn := StatusDefinition.new()
 var item := BattleItemDefinition.new()
 var item_inventory := BattleItemInventory.new()
 var report := BattleReport.new()
-var battle_participation_policy := BattleParticipationPolicy.new()
-var progression_policy := ProgressionPolicy.new()
+var battle_participation_policy := preload(
+	"res://data/technical/progression/technical_battle_participation_policy.tres"
+) as BattleParticipationPolicy
+var progression_policy := preload(
+	"res://data/technical/progression/technical_progression_policy.tres"
+) as ProgressionPolicy
 var active_actor: CombatantState
 var pending_action: StringName
 var ai_turn_pending := false
@@ -64,14 +68,6 @@ func _setup_battle() -> void:
 	enemy_profile.damage_weight = 100
 	enemy_profile.finishing_blow_bonus = 50
 	enemy_profile.technique_mp_cost_weight = 1
-	# Valores técnicos para exercitar o fluxo; não representam balanceamento aprovado.
-	battle_participation_policy.action_xp = 2
-	battle_participation_policy.defend_xp = 2
-	battle_participation_policy.support_xp = 3
-	battle_participation_policy.target_defeated_xp = 4
-	battle_participation_policy.victory_xp = 5
-	battle_participation_policy.damage_per_xp = 10
-	progression_policy.cumulative_xp_thresholds = [20, 50, 100]
 	var definitions := [
 		[&"technical_creature", 0, 0, 0, 12, CombatAttribute.Kind.VACCINE],
 		[&"technical_creature_2", 0, 1, 1, 7, CombatAttribute.Kind.INFORMATION],

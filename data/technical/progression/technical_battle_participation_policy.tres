@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BattleParticipationPolicy" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/domain/progression/battle_participation_policy.gd" id="1_policy"]
+
+[resource]
+script = ExtResource("1_policy")
+action_xp = 2
+defend_xp = 2
+support_xp = 3
+target_defeated_xp = 4
+victory_xp = 5
+damage_per_xp = 10
