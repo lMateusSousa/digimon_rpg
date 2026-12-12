@@ -36,6 +36,9 @@
 - Equipamentos usam slots e compatibilidades definidos em dados; fabricação usa receitas atômicas com exigência opcional de oficina.
 - Missões genéricas aceitam objetivos por eventos/contadores e preservam progresso.
 - XP individual usa tabela configurável; treinamento aplica atributos, condição, vínculo e personalidade por políticas de eficiência orientadas a dados.
+- Seguidor técnico acompanha o jogador nas duas áreas sem definir criatura canônica.
+- Inventário visual de exploração permite usar item de condição configurável fora da batalha.
+- Encerramento da batalha técnica grava autosave antes do retorno à exploração.
 - Testes cobrem serialização, gravação, carregamento, listagem e exclusão de slot isolado.
 - Triângulo de atributos implementado e testado: Vacina > Vírus > Informação > Vacina.
 - Fórmula de dano físico/especial, resolvedor de ataque/técnica, consumo de MP, recarga, defesa e derrota implementados no domínio.

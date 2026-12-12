@@ -38,3 +38,11 @@ func consume_spawn(default_position: Vector2) -> Vector2:
 		return default_position
 	_has_pending_spawn = false
 	return _return_position
+
+
+func return_scene_path() -> String:
+	return _return_scene_path
+
+
+func return_position() -> Vector2:
+	return _return_position

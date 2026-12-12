@@ -1,0 +1,44 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/presentation/inventory/inventory_panel.gd" id="1_panel"]
+[ext_resource type="Resource" path="res://data/technical/items/technical_recovery_item.tres" id="2_item"]
+
+[sub_resource type="StyleBoxFlat" id="Style_panel"]
+bg_color = Color(0.035, 0.071, 0.118, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.714, 0.471, 0.902, 0.8)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="InventoryPanel" type="PanelContainer"]
+offset_right = 300.0
+offset_bottom = 235.0
+theme_override_styles/panel = SubResource("Style_panel")
+script = ExtResource("1_panel")
+technical_recovery_item = ExtResource("2_item")
+
+[node name="Content" type="VBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Content"]
+layout_mode = 2
+text = "INVENTÁRIO TÉCNICO"
+
+[node name="Items" type="ItemList" parent="Content"]
+custom_minimum_size = Vector2(280, 100)
+layout_mode = 2
+
+[node name="Use" type="Button" parent="Content"]
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 2
+disabled = true
+text = "USAR FORA DA BATALHA"
+
+[node name="Status" type="Label" parent="Content"]
+layout_mode = 2
+text = "CONTEÚDO PLACEHOLDER"

@@ -7,6 +7,7 @@ static func run() -> Array[String]:
 	_test_equipment_and_crafting(failures)
 	_test_mission_progress(failures)
 	_test_progression_and_training(failures)
+	_test_field_item_use(failures)
 	return failures
 
 
@@ -81,3 +82,24 @@ static func _test_progression_and_training(failures: Array[String]) -> void:
 	)
 	_expect(creature.progression.level == 2, "XP individual deveria atualizar nível pela tabela.", failures)
 	_expect(creature.condition.fatigue == 2, "Treinamento deveria alterar fadiga.", failures)
+
+
+static func _test_field_item_use(failures: Array[String]) -> void:
+	var inventory := InventoryState.new()
+	inventory.add(&"technical_field_item")
+	var creature := CreaturePersistentState.new()
+	creature.id = &"technical_target"
+	creature.condition.fatigue = 3
+	creature.condition.stress = 2
+	var item := FieldItemDefinition.new()
+	item.id = &"technical_field_item"
+	item.category = ItemCategory.Kind.RECOVERY
+	item.fatigue_delta = -2
+	item.stress_delta = -1
+	item.motivation_delta = 1
+	_expect(FieldItemService.use(inventory, creature, item) == OK, "Item de campo válido deveria ser consumido.", failures)
+	_expect(inventory.quantity(item.id) == 0, "Item de campo deveria sair do inventário.", failures)
+	_expect(
+		creature.condition.fatigue == 1 and creature.condition.stress == 1,
+		"Item de campo deveria alterar condição configurada.", failures
+	)

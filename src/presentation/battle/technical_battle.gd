@@ -26,6 +26,7 @@ var active_actor: CombatantState
 var pending_action: StringName
 var ai_turn_pending := false
 var round_transition_pending := false
+var post_battle_autosave_done := false
 
 
 func _ready() -> void:
@@ -112,6 +113,7 @@ func _prepare_next_actor() -> void:
 			"LADO VENCEDOR: %d" % outcome.winner_side_id
 		)
 		log_label.text += "\nAÇÕES REGISTRADAS: %d" % report.entry_count()
+		_autosave_after_battle()
 		return_button.visible = true
 		return
 	if not turn_cycle.has_pending_actors():
@@ -285,3 +287,27 @@ func _return_to_exploration() -> void:
 	var error: Error = game_flow.call("return_from_battle")
 	if error != OK:
 		log_label.text = "RETORNO INDISPONÍVEL"
+
+
+func _autosave_after_battle() -> void:
+	if post_battle_autosave_done:
+		return
+	post_battle_autosave_done = true
+	var game_flow := get_node_or_null("/root/GameFlow")
+	var game_session := get_node_or_null("/root/GameSession")
+	if game_flow == null or game_session == null:
+		return
+	var scene_path: String = game_flow.call("return_scene_path")
+	var position: Vector2 = game_flow.call("return_position")
+	if scene_path.is_empty():
+		return
+	var save_service := ExplorationSaveService.new(LocalJsonSaveRepository.new())
+	var error := save_service.save_position(
+		ExplorationCheckpoint.AUTOSAVE_SLOT,
+		scene_path,
+		position,
+		game_session.call("inventory_to_dict"),
+		game_session.call("creatures_to_array")
+	)
+	if error == OK:
+		log_label.text += "\nAUTOSAVE CONCLUÍDO"

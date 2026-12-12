@@ -4,6 +4,18 @@ var inventory := InventoryState.new()
 var creatures: Array[CreaturePersistentState] = []
 
 
+func _ready() -> void:
+	# Estado exclusivamente técnico para exercitar UI e persistência antes do conteúdo canônico.
+	if creatures.is_empty():
+		var placeholder := CreaturePersistentState.new()
+		placeholder.id = &"technical_creature"
+		placeholder.condition.fatigue = 2
+		placeholder.condition.stress = 1
+		creatures.append(placeholder)
+	if inventory.item_ids().is_empty():
+		inventory.add(&"technical_recovery_item", 2)
+
+
 func inventory_to_dict() -> Dictionary:
 	return inventory.to_dict()
 

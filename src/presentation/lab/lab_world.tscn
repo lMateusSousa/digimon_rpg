@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="Script" path="res://src/presentation/lab/lab_world.gd" id="1_world"]
 [ext_resource type="Script" path="res://src/presentation/exploration/lab_player.gd" id="2_player"]
@@ -7,6 +7,8 @@
 [ext_resource type="Script" path="res://src/presentation/exploration/battle_encounter_trigger.gd" id="5_encounter"]
 [ext_resource type="PackedScene" path="res://src/presentation/save/exploration_save_panel.tscn" id="6_save"]
 [ext_resource type="Script" path="res://src/presentation/save/exploration_checkpoint.gd" id="7_checkpoint"]
+[ext_resource type="Script" path="res://src/presentation/exploration/technical_follower.gd" id="8_follower"]
+[ext_resource type="PackedScene" path="res://src/presentation/inventory/inventory_panel.tscn" id="9_inventory"]
 
 [sub_resource type="CircleShape2D" id="CircleShape_player"]
 radius = 16.0
@@ -75,6 +77,11 @@ technical_response = "TERMINAL PLACEHOLDER: INTERAÇÃO VALIDADA."
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TechnicalInteractable"]
 shape = SubResource("RectangleShape_interactable")
 
+[node name="TechnicalFollower" type="Node2D" parent="."]
+position = Vector2(730, 450)
+script = ExtResource("8_follower")
+target_path = NodePath("../Player")
+
 [node name="InteriorTransition" type="Area2D" parent="."]
 position = Vector2(1450, 450)
 script = ExtResource("4_transition")
@@ -107,6 +114,12 @@ offset_left = 832.0
 offset_top = 20.0
 offset_right = 1132.0
 offset_bottom = 195.0
+
+[node name="InventoryPanel" parent="Interface" instance=ExtResource("9_inventory")]
+offset_left = 832.0
+offset_top = 390.0
+offset_right = 1132.0
+offset_bottom = 625.0
 
 [node name="Margin" type="MarginContainer" parent="Interface"]
 anchors_preset = 15

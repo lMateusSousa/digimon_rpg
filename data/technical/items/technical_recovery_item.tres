@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="FieldItemDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/domain/inventory/field_item_definition.gd" id="1_item"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"technical_recovery_item"
+category = 0
+fatigue_delta = -1
+stress_delta = -1
+motivation_delta = 1
