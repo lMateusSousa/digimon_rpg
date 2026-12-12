@@ -1,9 +1,10 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://src/presentation/lab/lab_world.gd" id="1_world"]
 [ext_resource type="Script" path="res://src/presentation/exploration/lab_player.gd" id="2_player"]
 [ext_resource type="Script" path="res://src/presentation/exploration/world_interactable.gd" id="3_interactable"]
 [ext_resource type="Script" path="res://src/presentation/exploration/area_transition.gd" id="4_transition"]
+[ext_resource type="Script" path="res://src/presentation/exploration/battle_encounter_trigger.gd" id="5_encounter"]
 
 [sub_resource type="CircleShape2D" id="CircleShape_player"]
 radius = 16.0
@@ -16,6 +17,9 @@ size = Vector2(40, 48)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape_transition"]
 size = Vector2(56, 100)
+
+[sub_resource type="CircleShape2D" id="CircleShape_encounter"]
+radius = 34.0
 
 [sub_resource type="StyleBoxFlat" id="Style_panel"]
 bg_color = Color(0.035, 0.071, 0.118, 0.94)
@@ -74,6 +78,16 @@ destination_scene = "res://src/presentation/exploration/technical_interior.tscn"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteriorTransition"]
 shape = SubResource("RectangleShape_transition")
 
+[node name="BattleEncounter" type="Area2D" parent="."]
+position = Vector2(1100, 450)
+script = ExtResource("5_encounter")
+battle_scene_path = "res://src/presentation/battle/technical_battle.tscn"
+return_scene_path = "res://src/presentation/lab/lab_world.tscn"
+return_position = Vector2(1000, 450)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BattleEncounter"]
+shape = SubResource("CircleShape_encounter")
+
 [node name="Interface" type="CanvasLayer" parent="."]
 
 [node name="Margin" type="MarginContainer" parent="Interface"]
@@ -126,83 +140,6 @@ text = "INTERAGIR"
 
 [node name="Status" type="Label" parent="Interface/Margin/Panel/Content"]
 layout_mode = 2
-text = "SEM COMBATE • SEM REDE • SEM CÂNONE"
+text = "LOSANGO VERMELHO: ENCONTRO TÉCNICO"
 modulate = Color(0.69, 0.76, 0.84, 1)
-
-[node name="BattleMargin" type="MarginContainer" parent="Interface"]
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -410.0
-offset_top = 20.0
-offset_right = -20.0
-offset_bottom = 560.0
-grow_horizontal = 0
-
-[node name="Panel" type="PanelContainer" parent="Interface/BattleMargin"]
-layout_mode = 2
-theme_override_styles/panel = SubResource("Style_panel")
-
-[node name="Content" type="VBoxContainer" parent="Interface/BattleMargin/Panel"]
-layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="Title" type="Label" parent="Interface/BattleMargin/Panel/Content"]
-layout_mode = 2
-text = "SIMULADOR DE TURNOS"
-label_settings = SubResource("LabelSettings_title")
-
-[node name="Notice" type="Label" parent="Interface/BattleMargin/Panel/Content"]
-layout_mode = 2
-text = "LADO 0: JOGADOR  •  LADO 1: AUTOMÁTICO"
-modulate = Color(1, 0.745, 0.36, 1)
-
-[node name="Round" type="Label" parent="Interface/BattleMargin/Panel/Content"]
-layout_mode = 2
-text = "RODADA 01"
-
-[node name="Order" type="Label" parent="Interface/BattleMargin/Panel/Content"]
-layout_mode = 2
-text = "ORDEM"
-autowrap_mode = 2
-
-[node name="Log" type="Label" parent="Interface/BattleMargin/Panel/Content"]
-layout_mode = 2
-text = "ESCOLHA UMA AÇÃO"
-autowrap_mode = 2
-
-[node name="Actions" type="GridContainer" parent="Interface/BattleMargin/Panel/Content"]
-layout_mode = 2
-theme_override_constants/separation = 8
-columns = 2
-
-[node name="Attack" type="Button" parent="Interface/BattleMargin/Panel/Content/Actions"]
-custom_minimum_size = Vector2(110, 52)
-layout_mode = 2
-text = "ATACAR"
-
-[node name="Technique" type="Button" parent="Interface/BattleMargin/Panel/Content/Actions"]
-custom_minimum_size = Vector2(130, 52)
-layout_mode = 2
-text = "TÉCNICA"
-
-[node name="Defend" type="Button" parent="Interface/BattleMargin/Panel/Content/Actions"]
-custom_minimum_size = Vector2(110, 52)
-layout_mode = 2
-text = "DEFENDER"
-
-[node name="Item" type="Button" parent="Interface/BattleMargin/Panel/Content/Actions"]
-custom_minimum_size = Vector2(130, 52)
-layout_mode = 2
-text = "ITEM"
-
-[node name="TargetTitle" type="Label" parent="Interface/BattleMargin/Panel/Content"]
-visible = false
-layout_mode = 2
-text = "ESCOLHA O ALVO"
-modulate = Color(1, 0.745, 0.36, 1)
-
-[node name="Targets" type="HBoxContainer" parent="Interface/BattleMargin/Panel/Content"]
-layout_mode = 2
-theme_override_constants/separation = 8
 

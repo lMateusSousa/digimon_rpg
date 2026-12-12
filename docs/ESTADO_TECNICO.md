@@ -7,6 +7,8 @@
 - Personagem placeholder com movimento por `WASD` e setas.
 - Interação de exploração por `E`, `Enter` ou botão clicável/toque, com seleção por proximidade.
 - Transição funcional entre o laboratório e um interior técnico em cena separada, com passagem de retorno.
+- Encontro técnico no mapa abre uma cena de batalha separada e retorna o jogador à exploração após o resultado.
+- Fluxo de cenas preserva a posição de retorno sem acoplar o mapa às regras de combate.
 - Câmera e limites do laboratório.
 - Entrada desacoplada do controlador para futuro joystick virtual.
 - Contrato de transporte e implementação offline.
@@ -15,7 +17,7 @@
 - Testes de limite do elenco, iniciativa, remoção de derrotados, MP, recarga e recuperação.
 - Resultado explícito de batalha e relatório determinístico serializável de todas as ações resolvidas.
 - Teste de integração simula uma batalha completa até a vitória e verifica o relatório produzido.
-- Simulador visual de ordem de turnos integrado ao laboratório.
+- Simulador visual de ordem de turnos em cena de batalha separada do laboratório.
 - Laboratório de batalha por turnos com botões clicáveis/toque: Atacar, Técnica e Defender; ações ofensivas exigem seleção explícita do alvo pelo mouse ou toque.
 - Ação Item com seleção de aliado, recuperação configurável de HP/MP e quantidade consumível no laboratório.
 - Rodadas avançam automaticamente no laboratório; toda a batalha pode ser operada somente por mouse ou toque.
