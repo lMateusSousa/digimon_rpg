@@ -14,6 +14,7 @@ Todas as mudanças relevantes serão registradas aqui. O projeto segue o formato
 - Fórmulas de dano físico e especial, defesa, IA provisória e seleção de alvos por mouse/toque.
 - Resultado de batalha e relatório determinístico serializável de ações.
 - Ação de item em batalha, com recuperação configurável, seleção de aliado e inventário consumível.
+- Interação de exploração por proximidade e transição entre cenas técnicas separadas.
 - Condições de combate orientadas a dados e dano periódico no fim do turno afetado.
 - Salvamento local versionado com múltiplos slots e escrita por arquivo temporário.
 - Smoke tests headless e ferramenta PowerShell de verificação.

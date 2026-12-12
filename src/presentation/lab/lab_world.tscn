@@ -1,10 +1,21 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://src/presentation/lab/lab_world.gd" id="1_world"]
 [ext_resource type="Script" path="res://src/presentation/exploration/lab_player.gd" id="2_player"]
+[ext_resource type="Script" path="res://src/presentation/exploration/world_interactable.gd" id="3_interactable"]
+[ext_resource type="Script" path="res://src/presentation/exploration/area_transition.gd" id="4_transition"]
 
 [sub_resource type="CircleShape2D" id="CircleShape_player"]
 radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape_interaction_detector"]
+radius = 64.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape_interactable"]
+size = Vector2(40, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape_transition"]
+size = Vector2(56, 100)
 
 [sub_resource type="StyleBoxFlat" id="Style_panel"]
 bg_color = Color(0.035, 0.071, 0.118, 0.94)
@@ -32,6 +43,13 @@ script = ExtResource("2_player")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
 shape = SubResource("CircleShape_player")
 
+[node name="InteractionDetector" type="Area2D" parent="Player"]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/InteractionDetector"]
+shape = SubResource("CircleShape_interaction_detector")
+
 [node name="Camera2D" type="Camera2D" parent="Player"]
 position_smoothing_enabled = true
 position_smoothing_speed = 8.0
@@ -39,6 +57,22 @@ limit_left = 0
 limit_top = 0
 limit_right = 1600
 limit_bottom = 900
+
+[node name="TechnicalInteractable" type="Area2D" parent="."]
+position = Vector2(650, 450)
+script = ExtResource("3_interactable")
+technical_response = "TERMINAL PLACEHOLDER: INTERAÇÃO VALIDADA."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TechnicalInteractable"]
+shape = SubResource("RectangleShape_interactable")
+
+[node name="InteriorTransition" type="Area2D" parent="."]
+position = Vector2(1450, 450)
+script = ExtResource("4_transition")
+destination_scene = "res://src/presentation/exploration/technical_interior.tscn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteriorTransition"]
+shape = SubResource("RectangleShape_transition")
 
 [node name="Interface" type="CanvasLayer" parent="."]
 
@@ -82,7 +116,13 @@ text = "POSIÇÃO  0800, 0450"
 
 [node name="Controls" type="Label" parent="Interface/Margin/Panel/Content"]
 layout_mode = 2
-text = "MOVER  WASD / SETAS"
+text = "MOVER  WASD / SETAS  •  INTERAGIR  E / ENTER"
+
+[node name="Interact" type="Button" parent="Interface/Margin/Panel/Content"]
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 2
+disabled = true
+text = "INTERAGIR"
 
 [node name="Status" type="Label" parent="Interface/Margin/Panel/Content"]
 layout_mode = 2

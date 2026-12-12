@@ -2,6 +2,9 @@ extends SceneTree
 
 const REQUIRED_RESOURCES := [
 	"res://src/presentation/lab/lab_world.tscn",
+	"res://src/presentation/exploration/technical_interior.tscn",
+	"res://src/presentation/exploration/world_interactable.gd",
+	"res://src/presentation/exploration/area_transition.gd",
 	"res://src/domain/combat/combatant_stats.gd",
 	"res://src/domain/combat/combat_attribute.gd",
 	"res://src/domain/combat/damage_formula.gd",
@@ -36,11 +39,14 @@ func _init() -> void:
 		else:
 			loaded_resources[path] = resource
 
-	var scene := load("res://src/presentation/lab/lab_world.tscn") as PackedScene
-	if scene != null:
+	for path in loaded_resources:
+		var resource := loaded_resources[path]
+		if resource is not PackedScene:
+			continue
+		var scene := resource as PackedScene
 		var instance := scene.instantiate()
 		if instance == null:
-			failures.append("A cena de laboratório não pôde ser instanciada.")
+			failures.append("A cena não pôde ser instanciada: %s" % path)
 		else:
 			instance.free()
 

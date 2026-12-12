@@ -6,6 +6,8 @@ const LAB_SIZE := Vector2i(1600, 900)
 
 @onready var player: LabPlayer = $Player
 @onready var coordinates_label: Label = $Interface/Margin/Panel/Content/Coordinates
+@onready var exploration_status_label: Label = $Interface/Margin/Panel/Content/Status
+@onready var interact_button: Button = $Interface/Margin/Panel/Content/Interact
 @onready var combat_round_label: Label = $Interface/BattleMargin/Panel/Content/Round
 @onready var combat_order_label: Label = $Interface/BattleMargin/Panel/Content/Order
 @onready var combat_log_label: Label = $Interface/BattleMargin/Panel/Content/Log
@@ -42,17 +44,24 @@ func _ready() -> void:
 	technique_button.pressed.connect(_choose_lab_technique)
 	defend_button.pressed.connect(_perform_lab_defend)
 	item_button.pressed.connect(_choose_lab_item)
+	interact_button.pressed.connect(player.try_interact)
+	player.interaction_completed.connect(_on_exploration_interaction_completed)
 	queue_redraw()
 
 
 func _process(_delta: float) -> void:
 	coordinates_label.text = "POSIÇÃO  %04d, %04d" % [player.global_position.x, player.global_position.y]
+	interact_button.disabled = not player.has_nearby_interactable()
 	if Input.is_action_just_pressed(InputActions.LAB_ATTACK):
 		_choose_lab_attack()
 	elif Input.is_action_just_pressed(InputActions.LAB_TECHNIQUE):
 		_choose_lab_technique()
 	elif Input.is_action_just_pressed(InputActions.LAB_DEFEND):
 		_perform_lab_defend()
+
+
+func _on_exploration_interaction_completed(response: String) -> void:
+	exploration_status_label.text = response
 
 
 func _exit_tree() -> void:

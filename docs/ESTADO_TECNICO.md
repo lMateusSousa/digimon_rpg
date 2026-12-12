@@ -5,6 +5,8 @@
 - Projeto Godot 4 criado.
 - Cena principal de laboratório offline.
 - Personagem placeholder com movimento por `WASD` e setas.
+- Interação de exploração por `E`, `Enter` ou botão clicável/toque, com seleção por proximidade.
+- Transição funcional entre o laboratório e um interior técnico em cena separada, com passagem de retorno.
 - Câmera e limites do laboratório.
 - Entrada desacoplada do controlador para futuro joystick virtual.
 - Contrato de transporte e implementação offline.
@@ -34,7 +36,7 @@
 
 - conteúdo canônico, criaturas e arte final;
 - crítico, precisão/esquiva e apresentação final do combate;
-- evolução, treinamento, inventário, autosave, checkpoints narrativos e interface de slots;
+- evolução, treinamento, inventário geral, autosave, checkpoints narrativos e interface de slots;
 - joystick virtual e exportação Android;
 - multiplayer, convites, relay ou servidor;
 - resolução/orientação final;

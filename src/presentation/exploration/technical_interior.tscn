@@ -1,0 +1,91 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://src/presentation/exploration/technical_interior.gd" id="1_world"]
+[ext_resource type="Script" path="res://src/presentation/exploration/lab_player.gd" id="2_player"]
+[ext_resource type="Script" path="res://src/presentation/exploration/world_interactable.gd" id="3_interactable"]
+[ext_resource type="Script" path="res://src/presentation/exploration/area_transition.gd" id="4_transition"]
+
+[sub_resource type="CircleShape2D" id="CircleShape_player"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape_detector"]
+radius = 64.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape_object"]
+size = Vector2(40, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape_transition"]
+size = Vector2(56, 100)
+
+[node name="TechnicalInterior" type="Node2D"]
+script = ExtResource("1_world")
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(180, 324)
+script = ExtResource("2_player")
+movement_bounds = Rect2(32, 32, 1088, 584)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("CircleShape_player")
+
+[node name="InteractionDetector" type="Area2D" parent="Player"]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/InteractionDetector"]
+shape = SubResource("CircleShape_detector")
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+limit_left = 0
+limit_top = 0
+limit_right = 1152
+limit_bottom = 648
+
+[node name="TechnicalInteractable" type="Area2D" parent="."]
+position = Vector2(576, 324)
+script = ExtResource("3_interactable")
+interaction_id = &"technical_interior_terminal"
+technical_response = "INTERIOR PLACEHOLDER: INTERAÇÃO VALIDADA."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TechnicalInteractable"]
+shape = SubResource("RectangleShape_object")
+
+[node name="ReturnTransition" type="Area2D" parent="."]
+position = Vector2(70, 324)
+script = ExtResource("4_transition")
+destination_scene = "res://src/presentation/lab/lab_world.tscn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ReturnTransition"]
+shape = SubResource("RectangleShape_transition")
+
+[node name="Interface" type="CanvasLayer" parent="."]
+
+[node name="Margin" type="MarginContainer" parent="Interface"]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 440.0
+offset_bottom = 230.0
+
+[node name="Panel" type="PanelContainer" parent="Interface/Margin"]
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="Interface/Margin/Panel"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Interface/Margin/Panel/Content"]
+layout_mode = 2
+text = "INTERIOR TÉCNICO PLACEHOLDER"
+
+[node name="Instructions" type="Label" parent="Interface/Margin/Panel/Content"]
+layout_mode = 2
+text = "E / ENTER OU BOTÃO PARA INTERAGIR\nPORTAL À ESQUERDA PARA RETORNAR"
+
+[node name="Status" type="Label" parent="Interface/Margin/Panel/Content"]
+layout_mode = 2
+text = "SEM CÂNONE • SEM CONTEÚDO FINAL"
+
+[node name="Interact" type="Button" parent="Interface/Margin/Panel/Content"]
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 2
+disabled = true
+text = "INTERAGIR"
