@@ -6,6 +6,7 @@ static func run() -> Array[String]:
 	var failures: Array[String] = []
 	_test_snapshot_round_trip(failures)
 	_test_local_repository(failures)
+	_test_exploration_save_service(failures)
 	return failures
 
 
@@ -56,4 +57,32 @@ static func _test_local_repository(failures: Array[String]) -> void:
 	var absolute_directory := ProjectSettings.globalize_path(test_directory)
 	DirAccess.remove_absolute(absolute_directory)
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://aurora_automated_tests"))
+
+
+static func _test_exploration_save_service(failures: Array[String]) -> void:
+	var test_directory := "user://aurora_exploration_save_tests/saves"
+	var repository := LocalJsonSaveRepository.new(test_directory)
+	var service := ExplorationSaveService.new(repository)
+	var expected_position := Vector2(321.5, 654.25)
+	var error := service.save_position(
+		&"slot_1", "res://src/presentation/lab/lab_world.tscn", expected_position
+	)
+	_expect(error == OK, "Serviço deveria salvar posição de exploração.", failures)
+	var loaded := service.load_position(&"slot_1")
+	_expect(loaded.succeeded(), "Serviço deveria carregar posição de exploração.", failures)
+	if loaded.succeeded():
+		_expect(
+			ExplorationSaveService.read_scene_path(loaded.snapshot)
+			== "res://src/presentation/lab/lab_world.tscn",
+			"Save deveria preservar a cena de exploração.",
+			failures
+		)
+		_expect(
+			ExplorationSaveService.read_player_position(loaded.snapshot).is_equal_approx(expected_position),
+			"Save deveria preservar a posição do jogador.",
+			failures
+		)
+	repository.delete_slot(&"slot_1")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(test_directory))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://aurora_exploration_save_tests"))
 

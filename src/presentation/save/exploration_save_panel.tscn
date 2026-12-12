@@ -1,0 +1,49 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/presentation/save/exploration_save_panel.gd" id="1_panel"]
+
+[sub_resource type="StyleBoxFlat" id="Style_panel"]
+bg_color = Color(0.035, 0.071, 0.118, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.333, 0.839, 0.745, 0.8)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="ExplorationSavePanel" type="PanelContainer"]
+offset_right = 300.0
+offset_bottom = 175.0
+theme_override_styles/panel = SubResource("Style_panel")
+script = ExtResource("1_panel")
+
+[node name="Content" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Content"]
+layout_mode = 2
+text = "SAVE DE EXPLORAÇÃO"
+
+[node name="Slot" type="OptionButton" parent="Content"]
+layout_mode = 2
+
+[node name="Actions" type="HBoxContainer" parent="Content"]
+layout_mode = 2
+
+[node name="Save" type="Button" parent="Content/Actions"]
+custom_minimum_size = Vector2(130, 44)
+layout_mode = 2
+text = "SALVAR"
+
+[node name="Load" type="Button" parent="Content/Actions"]
+custom_minimum_size = Vector2(130, 44)
+layout_mode = 2
+text = "CARREGAR"
+
+[node name="Status" type="Label" parent="Content"]
+layout_mode = 2
+text = "PRONTO"

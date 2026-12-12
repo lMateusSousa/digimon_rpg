@@ -25,6 +25,14 @@ func return_from_battle() -> Error:
 	return get_tree().change_scene_to_file(_return_scene_path)
 
 
+func travel_to_scene(scene_path: String, spawn_position: Vector2) -> Error:
+	if scene_path.is_empty():
+		return ERR_INVALID_PARAMETER
+	_return_position = spawn_position
+	_has_pending_spawn = true
+	return get_tree().change_scene_to_file(scene_path)
+
+
 func consume_spawn(default_position: Vector2) -> Vector2:
 	if not _has_pending_spawn:
 		return default_position

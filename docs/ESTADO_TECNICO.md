@@ -28,6 +28,7 @@
 - Dano periódico integrado ao encerramento do turno; o início do turno permanece livre desse processamento.
 - Técnicas aceitam aplicações de status orientadas a dados, com chance individual e aleatoriedade determinística por seed.
 - Salvamento local versionado com múltiplos slots, snapshots, escrita por arquivo temporário e validação de identificadores.
+- Menu de exploração permite salvar e carregar cena e posição em três slots; não aparece durante batalhas.
 - Testes cobrem serialização, gravação, carregamento, listagem e exclusão de slot isolado.
 - Triângulo de atributos implementado e testado: Vacina > Vírus > Informação > Vacina.
 - Fórmula de dano físico/especial, resolvedor de ataque/técnica, consumo de MP, recarga, defesa e derrota implementados no domínio.
@@ -38,7 +39,7 @@
 
 - conteúdo canônico, criaturas e arte final;
 - crítico, precisão/esquiva e apresentação final do combate;
-- evolução, treinamento, inventário geral, autosave, checkpoints narrativos e interface de slots;
+- evolução, treinamento, inventário geral, autosave e checkpoints narrativos;
 - joystick virtual e exportação Android;
 - multiplayer, convites, relay ou servidor;
 - resolução/orientação final;

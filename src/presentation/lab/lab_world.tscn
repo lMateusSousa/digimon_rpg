@@ -1,10 +1,11 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://src/presentation/lab/lab_world.gd" id="1_world"]
 [ext_resource type="Script" path="res://src/presentation/exploration/lab_player.gd" id="2_player"]
 [ext_resource type="Script" path="res://src/presentation/exploration/world_interactable.gd" id="3_interactable"]
 [ext_resource type="Script" path="res://src/presentation/exploration/area_transition.gd" id="4_transition"]
 [ext_resource type="Script" path="res://src/presentation/exploration/battle_encounter_trigger.gd" id="5_encounter"]
+[ext_resource type="PackedScene" path="res://src/presentation/save/exploration_save_panel.tscn" id="6_save"]
 
 [sub_resource type="CircleShape2D" id="CircleShape_player"]
 radius = 16.0
@@ -89,6 +90,12 @@ return_position = Vector2(1000, 450)
 shape = SubResource("CircleShape_encounter")
 
 [node name="Interface" type="CanvasLayer" parent="."]
+
+[node name="SavePanel" parent="Interface" instance=ExtResource("6_save")]
+offset_left = 832.0
+offset_top = 20.0
+offset_right = 1132.0
+offset_bottom = 195.0
 
 [node name="Margin" type="MarginContainer" parent="Interface"]
 anchors_preset = 15

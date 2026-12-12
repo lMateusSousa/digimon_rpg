@@ -16,6 +16,7 @@ Todas as mudanças relevantes serão registradas aqui. O projeto segue o formato
 - Ação de item em batalha, com recuperação configurável, seleção de aliado e inventário consumível.
 - Interação de exploração por proximidade e transição entre cenas técnicas separadas.
 - Gatilho de encontro, cena de batalha isolada e retorno à posição anterior da exploração.
+- Menu manual de três slots para salvar e carregar cena e posição durante a exploração.
 - Condições de combate orientadas a dados e dano periódico no fim do turno afetado.
 - Salvamento local versionado com múltiplos slots e escrita por arquivo temporário.
 - Smoke tests headless e ferramenta PowerShell de verificação.

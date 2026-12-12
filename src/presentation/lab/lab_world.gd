@@ -8,6 +8,7 @@ const LAB_SIZE := Vector2i(1600, 900)
 @onready var coordinates_label: Label = $Interface/Margin/Panel/Content/Coordinates
 @onready var status_label: Label = $Interface/Margin/Panel/Content/Status
 @onready var interact_button: Button = $Interface/Margin/Panel/Content/Interact
+@onready var save_panel: ExplorationSavePanel = $Interface/SavePanel
 
 
 func _ready() -> void:
@@ -15,6 +16,7 @@ func _ready() -> void:
 	var game_flow := get_node_or_null("/root/GameFlow")
 	if game_flow != null:
 		player.global_position = game_flow.call("consume_spawn", player.global_position)
+	save_panel.configure(player, scene_file_path)
 	interact_button.pressed.connect(player.try_interact)
 	player.interaction_completed.connect(_on_interaction_completed)
 	queue_redraw()
