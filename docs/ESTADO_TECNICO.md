@@ -11,6 +11,7 @@
 - Estrutura em camadas e smoke test headless.
 - Núcleo inicial de combate: elencos de 1–4 por lado, estado de HP/MP, técnicas com custo/recarga, ordem por Velocidade e ciclo de rodadas.
 - Testes de limite do elenco, iniciativa, remoção de derrotados, MP, recarga e recuperação.
+- Resultado explícito de batalha e relatório determinístico serializável de todas as ações resolvidas.
 - Simulador visual de ordem de turnos integrado ao laboratório.
 - Laboratório de batalha por turnos com botões clicáveis/toque: Atacar, Técnica e Defender; ações ofensivas exigem seleção explícita do alvo pelo mouse ou toque.
 - Rodadas avançam automaticamente no laboratório; toda a batalha pode ser operada somente por mouse ou toque.

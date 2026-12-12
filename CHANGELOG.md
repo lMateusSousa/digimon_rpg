@@ -12,6 +12,7 @@ Todas as mudanças relevantes serão registradas aqui. O projeto segue o formato
 - Núcleo determinístico de turnos, HP, MP, técnicas e recargas.
 - Triângulo Vacina > Vírus > Informação > Vacina com modificadores 120/100/80%.
 - Fórmulas de dano físico e especial, defesa, IA provisória e seleção de alvos por mouse/toque.
+- Resultado de batalha e relatório determinístico serializável de ações.
 - Condições de combate orientadas a dados e dano periódico no fim do turno afetado.
 - Salvamento local versionado com múltiplos slots e escrita por arquivo temporário.
 - Smoke tests headless e ferramenta PowerShell de verificação.

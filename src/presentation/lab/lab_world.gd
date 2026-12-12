@@ -22,6 +22,7 @@ var lab_action_resolver := ActionResolver.new(50)
 var lab_enemy_ai := SimpleBattleAi.new()
 var lab_technique := TechniqueDefinition.new()
 var lab_burn := StatusDefinition.new()
+var lab_battle_report := BattleReport.new()
 var lab_active_actor: CombatantState
 var lab_pending_action: StringName
 var lab_ai_turn_pending := false
@@ -112,14 +113,17 @@ func _start_lab_round() -> void:
 
 
 func _prepare_next_lab_actor() -> void:
-	if lab_roster.living_side_ids().size() <= 1:
+	var outcome := BattleOutcome.evaluate(lab_roster)
+	if outcome.is_finished():
 		lab_active_actor = null
 		lab_pending_action = &""
 		_clear_target_buttons()
 		_update_action_buttons()
-		var winners := lab_roster.living_side_ids()
 		combat_order_label.text = "BATALHA ENCERRADA"
-		combat_log_label.text = "LADO VENCEDOR: %s" % (str(winners[0]) if not winners.is_empty() else "NENHUM")
+		combat_log_label.text = "EMPATE" if outcome.state == BattleOutcome.State.DRAW else (
+			"LADO VENCEDOR: %d" % outcome.winner_side_id
+		)
+		combat_log_label.text += "\nAÇÕES REGISTRADAS: %d" % lab_battle_report.entry_count()
 		return
 	if not lab_turn_cycle.has_pending_actors():
 		lab_active_actor = null
@@ -301,6 +305,11 @@ func _finish_lab_action(result: ActionResult) -> void:
 				result.applied_status_ids.map(func(id: StringName) -> String: return String(id))
 			)
 	var end_turn_result := lab_active_actor.end_turn()
+	var report_error := lab_battle_report.record_action(
+		lab_turn_cycle.round_number, result, end_turn_result
+	)
+	if report_error != OK:
+		push_error("Falha ao registrar ação do laboratório: %s" % error_string(report_error))
 	if end_turn_result.applied_damage > 0:
 		combat_log_label.text += "\nSTATUS: %d DANO NO FIM DO TURNO" % end_turn_result.applied_damage
 	if end_turn_result.combatant_defeated:

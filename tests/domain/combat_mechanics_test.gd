@@ -16,6 +16,8 @@ static func run() -> Array[String]:
 	_test_status_lifecycle(failures)
 	_test_seal_and_purification(failures)
 	_test_technique_applies_configured_status(failures)
+	_test_battle_outcome(failures)
+	_test_deterministic_battle_report(failures)
 	return failures
 
 
@@ -264,6 +266,58 @@ static func _test_technique_applies_configured_status(failures: Array[String]) -
 			100, CombatAttribute.Kind.INFORMATION, CombatAttribute.Kind.INFORMATION
 		) == 100,
 		"Relação neutra deveria preservar 100% do dano-base.",
+		failures
+	)
+
+
+static func _test_battle_outcome(failures: Array[String]) -> void:
+	var roster := BattleRoster.new()
+	var ally := _combatant(&"outcome_ally", 0, 0, 0)
+	var opponent := _combatant(&"outcome_opponent", 1, 0, 1)
+	roster.add(ally)
+	roster.add(opponent)
+	_expect(
+		BattleOutcome.evaluate(roster).state == BattleOutcome.State.ONGOING,
+		"Batalha com dois lados vivos deveria continuar.",
+		failures
+	)
+	opponent.receive_exact_damage(opponent.current_hp)
+	var victory := BattleOutcome.evaluate(roster)
+	_expect(
+		victory.state == BattleOutcome.State.WON and victory.winner_side_id == ally.side_id,
+		"Resultado deveria identificar o único lado sobrevivente.",
+		failures
+	)
+	ally.receive_exact_damage(ally.current_hp)
+	_expect(
+		BattleOutcome.evaluate(roster).state == BattleOutcome.State.DRAW,
+		"Batalha sem sobreviventes deveria terminar empatada.",
+		failures
+	)
+
+
+static func _test_deterministic_battle_report(failures: Array[String]) -> void:
+	var attacker := _combatant(&"report_attacker", 0, 0, 0)
+	var defender := _combatant(&"report_defender", 1, 0, 1)
+	var action := ActionResolver.new().attack(
+		attacker, defender, 10, DamageType.Kind.PHYSICAL
+	)
+	var report := BattleReport.new()
+	_expect(
+		report.record_action(1, action, attacker.end_turn()) == OK,
+		"Relatório deveria aceitar uma ação resolvida.",
+		failures
+	)
+	var entries := report.entries()
+	_expect(entries.size() == 1, "Relatório deveria conter a ação registrada.", failures)
+	if not entries.is_empty():
+		_expect(entries[0].sequence_number == 1, "Sequência do relatório deveria começar em um.", failures)
+		_expect(entries[0].actor_id == attacker.id, "Relatório deveria preservar o ator.", failures)
+		_expect(entries[0].applied_damage == action.applied_damage, "Relatório deveria preservar o dano.", failures)
+	var serialized := report.to_dict()
+	_expect(
+		serialized.has("entries") and serialized["entries"].size() == 1,
+		"Relatório serializado deveria ter estrutura estável.",
 		failures
 	)
 
