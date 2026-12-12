@@ -18,6 +18,7 @@ config/features=PackedStringArray("4.7")
 [autoload]
 
 GameFlow="*res://src/application/session/game_flow.gd"
+GameSession="*res://src/application/session/game_session.gd"
 
 [display]
 

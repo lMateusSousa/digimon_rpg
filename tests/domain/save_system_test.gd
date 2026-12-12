@@ -8,6 +8,7 @@ static func run() -> Array[String]:
 	_test_local_repository(failures)
 	_test_exploration_save_service(failures)
 	_test_autosave_uses_independent_slot(failures)
+	_test_inventory_round_trip_and_schema_migration(failures)
 	return failures
 
 
@@ -109,4 +110,33 @@ static func _test_autosave_uses_independent_slot(failures: Array[String]) -> voi
 	repository.delete_slot(&"autosave")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(test_directory))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://aurora_autosave_tests"))
+
+
+static func _test_inventory_round_trip_and_schema_migration(failures: Array[String]) -> void:
+	var inventory := InventoryState.new()
+	_expect(inventory.add(&"technical_material", 3) == OK, "Inventário deveria aceitar quantidade válida.", failures)
+	_expect(inventory.remove(&"technical_material", 1) == OK, "Inventário deveria remover quantidade disponível.", failures)
+	_expect(inventory.quantity(&"technical_material") == 2, "Quantidade restante deveria ser determinística.", failures)
+	var restored := InventoryState.from_dict(inventory.to_dict())
+	_expect(restored.quantity(&"technical_material") == 2, "Inventário deveria sobreviver à serialização.", failures)
+	var legacy_data := {
+		"schema_version": 1,
+		"slot_id": "legacy_slot",
+		"world_state": {},
+		"party_state": [],
+		"decisions": {},
+		"metadata": {},
+	}
+	var migrated := SaveSnapshot.from_dict(legacy_data)
+	_expect(migrated.is_valid(), "Save versão 1 deveria continuar carregável.", failures)
+	_expect(migrated.inventory_state.is_empty(), "Migração deveria criar inventário vazio para save antigo.", failures)
+	var current := SaveSnapshot.new()
+	current.slot_id = &"inventory_slot"
+	current.inventory_state = inventory.to_dict()
+	var current_restored := SaveSnapshot.from_dict(current.to_dict())
+	_expect(
+		current_restored.inventory_state == inventory.to_dict(),
+		"Snapshot atual deveria preservar inventário.",
+		failures
+	)
 

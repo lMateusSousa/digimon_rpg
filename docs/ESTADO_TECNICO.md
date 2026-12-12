@@ -30,6 +30,8 @@
 - Salvamento local versionado com múltiplos slots, snapshots, escrita por arquivo temporário e validação de identificadores.
 - Menu de exploração permite salvar e carregar cena e posição em três slots; não aparece durante batalhas.
 - Checkpoint técnico grava um autosave separado, carregável pelo menu sem sobrescrever slots manuais.
+- Inventário geral persistente com categorias aprovadas e quantidades determinísticas, sem conteúdo ou limites de balanceamento inventados.
+- Contrato de save evoluído para versão 2, mantendo carregamento compatível de snapshots da versão 1.
 - Testes cobrem serialização, gravação, carregamento, listagem e exclusão de slot isolado.
 - Triângulo de atributos implementado e testado: Vacina > Vírus > Informação > Vacina.
 - Fórmula de dano físico/especial, resolvedor de ataque/técnica, consumo de MP, recarga, defesa e derrota implementados no domínio.
@@ -40,7 +42,7 @@
 
 - conteúdo canônico, criaturas e arte final;
 - crítico, precisão/esquiva e apresentação final do combate;
-- evolução, treinamento, inventário geral e checkpoints narrativos definitivos;
+- evolução, treinamento, equipamentos/fabricação e checkpoints narrativos definitivos;
 - joystick virtual e exportação Android;
 - multiplayer, convites, relay ou servidor;
 - resolução/orientação final;

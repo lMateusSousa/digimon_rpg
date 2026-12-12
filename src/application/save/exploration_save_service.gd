@@ -11,7 +11,8 @@ func _init(repository: SaveRepository) -> void:
 func save_position(
 	slot_id: StringName,
 	scene_path: String,
-	position: Vector2
+	position: Vector2,
+	inventory_state: Dictionary = {}
 ) -> Error:
 	if _repository == null or scene_path.is_empty():
 		return ERR_INVALID_PARAMETER
@@ -22,6 +23,7 @@ func save_position(
 		"player_position": [position.x, position.y],
 	}
 	snapshot.metadata = {"kind": "technical_exploration_save"}
+	snapshot.inventory_state = inventory_state.duplicate(true)
 	return _repository.save(snapshot)
 
 
