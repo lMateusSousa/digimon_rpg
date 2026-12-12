@@ -20,6 +20,7 @@ static func run() -> Array[String]:
 	_test_deterministic_battle_report(failures)
 	_test_battle_item_and_inventory(failures)
 	_test_complete_battle_flow(failures)
+	_test_strategic_enemy_ai(failures)
 	return failures
 
 
@@ -369,4 +370,30 @@ static func _test_complete_battle_flow(failures: Array[String]) -> void:
 	_expect(outcome.winner_side_id == 0, "Combatente mais rápido deveria vencer a simulação estável.", failures)
 	_expect(action_limit > 0, "Batalha simulada excedeu o limite de segurança.", failures)
 	_expect(report.entry_count() > 0, "Batalha completa deveria produzir relatório de ações.", failures)
+
+
+static func _test_strategic_enemy_ai(failures: Array[String]) -> void:
+	var roster := BattleRoster.new()
+	var actor := _combatant(&"strategic_actor", 1, 0, 0)
+	var target := _combatant(&"strategic_target", 0, 0, 1)
+	roster.add(actor)
+	roster.add(target)
+	var profile := BattleAiProfile.new()
+	profile.defend_below_hp_percent = 30
+	actor.receive_exact_damage(80)
+	var technique := TechniqueDefinition.new()
+	technique.id = &"strategic_technique"
+	technique.power = 20
+	var decision := StrategicBattleAi.new(profile).decide(actor, roster, technique, 10)
+	_expect(
+		decision != null and decision.action == AiDecision.ActionKind.DEFEND,
+		"Perfil estratégico deveria defender abaixo do limiar configurado.", failures
+	)
+	actor.restore_hp(100)
+	profile.defend_below_hp_percent = 0
+	decision = StrategicBattleAi.new(profile).decide(actor, roster, technique, 10)
+	_expect(
+		decision != null and decision.action == AiDecision.ActionKind.TECHNIQUE,
+		"IA estratégica deveria escolher a ação de maior pontuação.", failures
+	)
 

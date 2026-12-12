@@ -24,6 +24,8 @@
 - Rodadas avançam automaticamente no laboratório; toda a batalha pode ser operada somente por mouse ou toque.
 - Atalhos `J`, `K` e `L` permanecem apenas como conveniência de desenvolvimento.
 - Lado adversário executa turnos automaticamente com estratégia determinística provisória: prioriza alvo mais vulnerável e técnica de maior dano disponível.
+- Perfil estratégico configurável avalia dano, golpe final, custo de MP e defesa por limiar de HP sem acessar informação oculta.
+- Cena técnica anima aproximação, impacto e retorno antes de avançar o turno; marcadores permanecem placeholders.
 - Base orientada a dados para queimadura, congelamento, paralisia, envenenamento, confusão, selamento e corrupção.
 - Ciclo de duração, dano periódico, persistência pós-batalha, selamento de técnicas e purificação cobertos por testes.
 - Dano periódico integrado ao encerramento do turno; o início do turno permanece livre desse processamento.

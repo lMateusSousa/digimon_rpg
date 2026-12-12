@@ -4,6 +4,7 @@ extends RefCounted
 enum ActionKind {
 	ATTACK,
 	TECHNIQUE,
+	DEFEND,
 }
 
 var action: ActionKind

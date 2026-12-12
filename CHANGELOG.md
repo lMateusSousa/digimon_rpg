@@ -24,6 +24,7 @@ Todas as mudanças relevantes serão registradas aqui. O projeto segue o formato
 - Seguidor de exploração, inventário visual, item de campo e autosave pós-batalha.
 - Joystick virtual reutilizando as ações de movimento da exploração.
 - Pipeline Python para validar spritesheets e manifestos de animação.
+- IA estratégica configurável e animação automática de ação, impacto e retorno.
 - Condições de combate orientadas a dados e dano periódico no fim do turno afetado.
 - Salvamento local versionado com múltiplos slots e escrita por arquivo temporário.
 - Smoke tests headless e ferramenta PowerShell de verificação.

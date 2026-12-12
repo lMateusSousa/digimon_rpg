@@ -11,12 +11,14 @@ extends Node2D
 @onready var target_title: Label = $Interface/PanelMargin/Panel/Content/TargetTitle
 @onready var target_buttons: HBoxContainer = $Interface/PanelMargin/Panel/Content/Targets
 @onready var return_button: Button = $Interface/PanelMargin/Panel/Content/Return
+@onready var animation_director: BattleAnimationDirector = $BattleAnimationDirector
 
 var offline_transport := OfflineSessionTransport.new()
 var roster := BattleRoster.new()
 var turn_cycle := TurnCycle.new()
 var resolver := ActionResolver.new(50)
-var enemy_ai := SimpleBattleAi.new()
+var enemy_profile := BattleAiProfile.new()
+var enemy_ai := StrategicBattleAi.new(enemy_profile)
 var technique := TechniqueDefinition.new()
 var burn := StatusDefinition.new()
 var item := BattleItemDefinition.new()
@@ -27,6 +29,7 @@ var pending_action: StringName
 var ai_turn_pending := false
 var round_transition_pending := false
 var post_battle_autosave_done := false
+var animation_busy := false
 
 
 func _ready() -> void:
@@ -54,6 +57,10 @@ func _draw() -> void:
 
 
 func _setup_battle() -> void:
+	enemy_profile.defend_below_hp_percent = 25
+	enemy_profile.damage_weight = 100
+	enemy_profile.finishing_blow_bonus = 50
+	enemy_profile.technique_mp_cost_weight = 1
 	var definitions := [
 		[&"aliado_slot_1", 0, 0, 0, 12, CombatAttribute.Kind.VACCINE],
 		[&"aliado_slot_2", 0, 1, 1, 7, CombatAttribute.Kind.INFORMATION],
@@ -167,14 +174,23 @@ func _schedule_ai_turn() -> void:
 	if decision == null:
 		return
 	var target := roster.find(decision.target_id)
-	var result := resolver.use_technique(scheduled_actor, target, technique) if (
-		decision.action == AiDecision.ActionKind.TECHNIQUE
-	) else resolver.attack(scheduled_actor, target, 10, DamageType.Kind.PHYSICAL)
+	var result: ActionResult
+	if decision.action == AiDecision.ActionKind.DEFEND:
+		result = resolver.defend(scheduled_actor)
+	elif decision.action == AiDecision.ActionKind.TECHNIQUE:
+		result = resolver.use_technique(scheduled_actor, target, technique)
+	else:
+		result = resolver.attack(scheduled_actor, target, 10, DamageType.Kind.PHYSICAL)
 	_finish_action(result)
 
 
 func _has_player_actor() -> bool:
-	return active_actor != null and active_actor.is_alive() and active_actor.side_id == 0
+	return (
+		active_actor != null
+		and active_actor.is_alive()
+		and active_actor.side_id == 0
+		and not animation_busy
+	)
 
 
 func _choose_attack() -> void:
@@ -262,6 +278,13 @@ func _finish_action(result: ActionResult) -> void:
 	if not result.succeeded:
 		log_label.text = "AÇÃO INVÁLIDA"
 		return
+	animation_busy = true
+	_update_buttons()
+	var target_side := active_actor.side_id
+	var target := roster.find(result.target_id)
+	if target != null:
+		target_side = target.side_id
+	await animation_director.play_action(active_actor.side_id, target_side)
 	log_label.text = "%s USOU %s" % [String(result.actor_id), result.action_label]
 	if result.damage != null:
 		log_label.text += " EM %s\nDANO: %d  ATRIBUTO %d%%" % [
@@ -275,6 +298,7 @@ func _finish_action(result: ActionResult) -> void:
 	report.record_action(turn_cycle.round_number, result, end_turn)
 	if end_turn.applied_damage > 0:
 		log_label.text += "\nSTATUS: %d DANO" % end_turn.applied_damage
+	animation_busy = false
 	active_actor = null
 	_prepare_next_actor()
 

@@ -1,6 +1,8 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://src/presentation/battle/technical_battle.gd" id="1_battle"]
+[ext_resource type="Script" path="res://src/presentation/battle/battle_actor_placeholder.gd" id="2_actor"]
+[ext_resource type="Script" path="res://src/presentation/battle/battle_animation_director.gd" id="3_animation"]
 
 [sub_resource type="StyleBoxFlat" id="Style_panel"]
 bg_color = Color(0.035, 0.071, 0.118, 0.96)
@@ -20,6 +22,20 @@ font_color = Color(0.333, 0.839, 0.745, 1)
 
 [node name="TechnicalBattle" type="Node2D"]
 script = ExtResource("1_battle")
+
+[node name="AllyPlaceholder" type="Node2D" parent="."]
+position = Vector2(170, 330)
+script = ExtResource("2_actor")
+
+[node name="OpponentPlaceholder" type="Node2D" parent="."]
+position = Vector2(982, 330)
+script = ExtResource("2_actor")
+body_color = Color(0.894, 0.4, 0.4, 1)
+
+[node name="BattleAnimationDirector" type="Node" parent="."]
+script = ExtResource("3_animation")
+ally_path = NodePath("../AllyPlaceholder")
+opponent_path = NodePath("../OpponentPlaceholder")
 
 [node name="Interface" type="CanvasLayer" parent="."]
 
