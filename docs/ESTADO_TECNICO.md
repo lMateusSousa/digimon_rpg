@@ -33,6 +33,9 @@
 - Inventário geral persistente com categorias aprovadas e quantidades determinísticas, sem conteúdo ou limites de balanceamento inventados.
 - Contrato de save evoluído para versão 2, mantendo carregamento compatível de snapshots da versão 1.
 - Estado persistente de criatura preparado para fadiga, estresse, motivação, confiança, afeto, respeito, personalidade dinâmica e memórias individuais.
+- Equipamentos usam slots e compatibilidades definidos em dados; fabricação usa receitas atômicas com exigência opcional de oficina.
+- Missões genéricas aceitam objetivos por eventos/contadores e preservam progresso.
+- XP individual usa tabela configurável; treinamento aplica atributos, condição, vínculo e personalidade por políticas de eficiência orientadas a dados.
 - Testes cobrem serialização, gravação, carregamento, listagem e exclusão de slot isolado.
 - Triângulo de atributos implementado e testado: Vacina > Vírus > Informação > Vacina.
 - Fórmula de dano físico/especial, resolvedor de ataque/técnica, consumo de MP, recarga, defesa e derrota implementados no domínio.
@@ -43,7 +46,7 @@
 
 - conteúdo canônico, criaturas e arte final;
 - crítico, precisão/esquiva e apresentação final do combate;
-- evolução, treinamento, equipamentos/fabricação e checkpoints narrativos definitivos;
+- evolução, conteúdo de treinamento/equipamentos/receitas e checkpoints narrativos definitivos;
 - joystick virtual e exportação Android;
 - multiplayer, convites, relay ou servidor;
 - resolução/orientação final;

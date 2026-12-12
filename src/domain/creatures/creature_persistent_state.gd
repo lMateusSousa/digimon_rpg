@@ -5,6 +5,8 @@ var id: StringName
 var condition := CreatureConditionState.new()
 var bond := BondState.new()
 var personality := PersonalityState.new()
+var progression := ProgressionState.new()
+var equipment := EquipmentLoadout.new()
 var memories: Array[MemoryRecord] = []
 
 
@@ -31,6 +33,8 @@ func to_dict() -> Dictionary:
 		"condition": condition.to_dict(),
 		"bond": bond.to_dict(),
 		"personality": personality.to_dict(),
+		"progression": progression.to_dict(),
+		"equipment": equipment.to_dict(),
 		"memories": serialized_memories,
 	}
 
@@ -41,6 +45,8 @@ static func from_dict(data: Dictionary) -> CreaturePersistentState:
 	state.condition = CreatureConditionState.from_dict(_dictionary(data.get("condition")))
 	state.bond = BondState.from_dict(_dictionary(data.get("bond")))
 	state.personality = PersonalityState.from_dict(_dictionary(data.get("personality")))
+	state.progression = ProgressionState.from_dict(_dictionary(data.get("progression")))
+	state.equipment = EquipmentLoadout.from_dict(_dictionary(data.get("equipment")))
 	var stored_memories: Variant = data.get("memories")
 	if stored_memories is Array:
 		for stored_memory in stored_memories:

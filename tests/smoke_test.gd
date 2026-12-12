@@ -17,6 +17,21 @@ const REQUIRED_RESOURCES := [
 	"res://src/domain/creatures/personality_state.gd",
 	"res://src/domain/creatures/memory_record.gd",
 	"res://src/domain/creatures/creature_persistent_state.gd",
+	"res://src/domain/inventory/equipment_definition.gd",
+	"res://src/domain/inventory/equipment_loadout.gd",
+	"res://src/domain/inventory/equipment_service.gd",
+	"res://src/domain/crafting/crafting_recipe.gd",
+	"res://src/domain/crafting/crafting_service.gd",
+	"res://src/domain/missions/objective_definition.gd",
+	"res://src/domain/missions/mission_definition.gd",
+	"res://src/domain/missions/mission_state.gd",
+	"res://src/domain/missions/mission_tracker.gd",
+	"res://src/domain/progression/progression_policy.gd",
+	"res://src/domain/progression/progression_state.gd",
+	"res://src/domain/training/development_modifier_policy.gd",
+	"res://src/domain/training/training_definition.gd",
+	"res://src/domain/training/training_result.gd",
+	"res://src/domain/training/training_service.gd",
 	"res://src/domain/combat/combatant_stats.gd",
 	"res://src/domain/combat/combat_attribute.gd",
 	"res://src/domain/combat/damage_formula.gd",
@@ -78,6 +93,13 @@ func _init() -> void:
 	else:
 		var save_failures: Array[String] = save_suite.run()
 		failures.append_array(save_failures)
+
+	var gameplay_suite := load("res://tests/domain/gameplay_systems_test.gd")
+	if gameplay_suite == null or not gameplay_suite.can_instantiate():
+		failures.append("A suíte de sistemas de jogo não compilou.")
+	else:
+		var gameplay_failures: Array[String] = gameplay_suite.run()
+		failures.append_array(gameplay_failures)
 
 	if failures.is_empty():
 		print("SMOKE TEST: OK")
