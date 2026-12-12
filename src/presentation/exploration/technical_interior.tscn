@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://src/presentation/exploration/technical_interior.gd" id="1_world"]
 [ext_resource type="Script" path="res://src/presentation/exploration/lab_player.gd" id="2_player"]
@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://src/presentation/save/exploration_save_panel.tscn" id="5_save"]
 [ext_resource type="Script" path="res://src/presentation/exploration/technical_follower.gd" id="6_follower"]
 [ext_resource type="PackedScene" path="res://src/presentation/inventory/inventory_panel.tscn" id="7_inventory"]
+[ext_resource type="PackedScene" path="res://src/presentation/input/virtual_joystick.tscn" id="8_joystick"]
 
 [sub_resource type="CircleShape2D" id="CircleShape_player"]
 radius = 16.0
@@ -79,6 +80,12 @@ offset_left = 832.0
 offset_top = 390.0
 offset_right = 1132.0
 offset_bottom = 625.0
+
+[node name="VirtualJoystick" parent="Interface" instance=ExtResource("8_joystick")]
+offset_left = 28.0
+offset_top = 490.0
+offset_right = 156.0
+offset_bottom = 618.0
 
 [node name="Margin" type="MarginContainer" parent="Interface"]
 offset_left = 20.0

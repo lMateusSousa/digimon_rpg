@@ -4,6 +4,7 @@ import argparse
 from pathlib import Path
 
 from aurora_tools.validation import validate_data_tree
+from aurora_tools.sprite_validation import validate_sprite_tree
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -23,6 +24,11 @@ def _build_parser() -> argparse.ArgumentParser:
         default=Path.cwd(),
         help="Raiz do repositório (padrão: diretório atual).",
     )
+    sprites = subcommands.add_parser(
+        "validate-sprites",
+        help="Valida manifestos e spritesheets PNG.",
+    )
+    sprites.add_argument("--root", type=Path, default=Path.cwd())
     return parser
 
 
@@ -36,6 +42,15 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Validação falhou: {len(issues)} problema(s).")
             return 1
         print("Validação de dados: OK")
+        return 0
+    if args.command == "validate-sprites":
+        issues = validate_sprite_tree(args.root / "assets")
+        if issues:
+            for issue in issues:
+                print(issue.format())
+            print(f"Validação de sprites falhou: {len(issues)} problema(s).")
+            return 1
+        print("Validação de sprites: OK")
         return 0
     return 2
 

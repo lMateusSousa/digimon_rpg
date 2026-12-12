@@ -22,6 +22,8 @@ Todas as mudanças relevantes serão registradas aqui. O projeto segue o formato
 - Estado persistente genérico de condição, vínculo, personalidade e memórias das criaturas.
 - Equipamentos, fabricação, missões, XP individual e treinamento com políticas configuráveis.
 - Seguidor de exploração, inventário visual, item de campo e autosave pós-batalha.
+- Joystick virtual reutilizando as ações de movimento da exploração.
+- Pipeline Python para validar spritesheets e manifestos de animação.
 - Condições de combate orientadas a dados e dano periódico no fim do turno afetado.
 - Salvamento local versionado com múltiplos slots e escrita por arquivo temporário.
 - Smoke tests headless e ferramenta PowerShell de verificação.

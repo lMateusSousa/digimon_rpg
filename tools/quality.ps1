@@ -34,6 +34,10 @@ try {
     if ($LASTEXITCODE -ne 0) {
         throw "A validação de dados falhou com código $LASTEXITCODE."
     }
+    & $pythonPath -m aurora_tools validate-sprites --root $projectRoot
+    if ($LASTEXITCODE -ne 0) {
+        throw "A validação de sprites falhou com código $LASTEXITCODE."
+    }
 } finally {
     $env:PYTHONPATH = $previousPythonPath
 }

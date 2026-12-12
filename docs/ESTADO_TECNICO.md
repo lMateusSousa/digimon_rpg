@@ -11,6 +11,7 @@
 - Fluxo de cenas preserva a posição de retorno sem acoplar o mapa às regras de combate.
 - Câmera e limites do laboratório.
 - Entrada desacoplada do controlador para futuro joystick virtual.
+- Joystick virtual de toque/mouse alimenta as mesmas ações de movimento do teclado, sem acoplar o personagem ao dispositivo.
 - Contrato de transporte e implementação offline.
 - Estrutura em camadas e smoke test headless.
 - Núcleo inicial de combate: elencos de 1–4 por lado, estado de HP/MP, técnicas com custo/recarga, ordem por Velocidade e ciclo de rodadas.
@@ -44,16 +45,17 @@
 - Fórmula de dano físico/especial, resolvedor de ataque/técnica, consumo de MP, recarga, defesa e derrota implementados no domínio.
 - Padrões de portfólio: EditorConfig, guia de contribuição, changelog, ADRs e estratégia de engenharia.
 - Ferramentas Python para validar contratos JSON, acompanhadas de testes unitários.
+- Pipeline Python valida manifestos de sprites, transparência PNG, dimensões de quadros, animações obrigatórias e índices.
 
 ## Não implementado
 
 - conteúdo canônico, criaturas e arte final;
 - crítico, precisão/esquiva e apresentação final do combate;
 - evolução, conteúdo de treinamento/equipamentos/receitas e checkpoints narrativos definitivos;
-- joystick virtual e exportação Android;
+- exportação Android e validação em dispositivo;
 - multiplayer, convites, relay ou servidor;
 - resolução/orientação final;
-- integração Pixel-Lab.
+- integração opcional com ferramentas externas de arte.
 
 ## Estado de validação
 

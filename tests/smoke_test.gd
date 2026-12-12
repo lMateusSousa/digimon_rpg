@@ -16,6 +16,7 @@ const REQUIRED_RESOURCES := [
 	"res://src/domain/inventory/field_item_service.gd",
 	"res://src/presentation/exploration/technical_follower.gd",
 	"res://src/presentation/inventory/inventory_panel.tscn",
+	"res://src/presentation/input/virtual_joystick.tscn",
 	"res://src/domain/creatures/creature_condition_state.gd",
 	"res://src/domain/creatures/bond_state.gd",
 	"res://src/domain/creatures/personality_state.gd",
