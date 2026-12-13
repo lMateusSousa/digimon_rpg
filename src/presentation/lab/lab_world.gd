@@ -18,6 +18,9 @@ const LAB_SIZE := Vector2i(1600, 900)
 @onready var inventory_panel: InventoryPanel = $Interface/InventoryPanel
 @onready var network_button: Button = $Interface/Margin/Panel/Content/Network
 @onready var network_lobby: NetworkLobbyPanel = $Interface/NetworkLobbyPanel
+@onready var tamer_builder_button: Button = $Interface/Margin/Panel/Content/TamerBuilder
+@onready var tamer_builder: TamerBuilderPanel = $Interface/TamerBuilderPanel
+@onready var tamer_avatar: TamerAvatar = $Player/TamerAvatar
 
 var _presence_elapsed := 0.0
 var _remote_markers: Dictionary[StringName, RemotePlayerMarker] = {}
@@ -45,6 +48,9 @@ func _ready() -> void:
 	var coop_session := get_node("/root/CoopSession")
 	coop_session.remote_presence_changed.connect(_on_remote_presence_changed)
 	coop_session.roster_changed.connect(_on_network_roster_changed)
+	tamer_builder_button.pressed.connect(_on_tamer_builder_requested)
+	tamer_builder.profile_applied.connect(_on_tamer_profile_applied)
+	tamer_builder.closed.connect(_on_tamer_builder_closed)
 	queue_redraw()
 
 
@@ -112,6 +118,21 @@ func _on_network_requested() -> void:
 
 
 func _on_network_panel_closed() -> void:
+	player.set_physics_process(true)
+
+
+func _on_tamer_builder_requested() -> void:
+	tamer_builder.open()
+	player.set_physics_process(false)
+	player.velocity = Vector2.ZERO
+
+
+func _on_tamer_profile_applied(profile: TamerProfile) -> void:
+	tamer_avatar.configure(profile)
+	status_label.text = "TAMER ATUALIZADO: %s" % profile.display_name
+
+
+func _on_tamer_builder_closed() -> void:
 	player.set_physics_process(true)
 
 

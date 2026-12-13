@@ -10,6 +10,7 @@ static func run() -> Array[String]:
 	_test_autosave_uses_independent_slot(failures)
 	_test_inventory_round_trip_and_schema_migration(failures)
 	_test_creature_persistent_state(failures)
+	_test_tamer_profile_and_schema_migration(failures)
 	return failures
 
 
@@ -174,4 +175,32 @@ static func _test_creature_persistent_state(failures: Array[String]) -> void:
 	_expect(restored.bond.affection == 5, "Afeto deveria persistir independentemente.", failures)
 	_expect(restored.personality.value(&"technical_trait") == -2, "Traço dinâmico deveria persistir.", failures)
 	_expect(restored.memories.size() == 1, "Memórias deveriam persistir.", failures)
+
+
+static func _test_tamer_profile_and_schema_migration(failures: Array[String]) -> void:
+	var profile := TamerProfile.new()
+	profile.display_name = "Technical Tamer"
+	profile.appearance.hair_style_index = 2
+	profile.appearance.outfit_color_index = 3
+	var snapshot := SaveSnapshot.new()
+	snapshot.slot_id = &"tamer_slot"
+	snapshot.player_profile_state = profile.to_dict()
+	var restored_snapshot := SaveSnapshot.from_dict(snapshot.to_dict())
+	var restored := TamerProfile.from_dict(restored_snapshot.player_profile_state)
+	_expect(restored.is_valid(), "Perfil do Tamer deveria sobreviver ao save.", failures)
+	_expect(restored.display_name == profile.display_name, "Nome do Tamer deveria persistir.", failures)
+	_expect(restored.appearance.hair_style_index == 2, "Cabelo escolhido deveria persistir.", failures)
+	var version_three := {
+		"schema_version": 3,
+		"slot_id": "version_three_slot",
+		"world_state": {},
+		"party_state": [],
+		"inventory_state": {},
+		"missions_state": [],
+		"decisions": {},
+		"metadata": {},
+	}
+	var migrated := SaveSnapshot.from_dict(version_three)
+	_expect(migrated.is_valid(), "Save versão 3 deveria continuar carregável.", failures)
+	_expect(migrated.player_profile_state.is_empty(), "Migração da versão 3 deveria aceitar perfil vazio.", failures)
 

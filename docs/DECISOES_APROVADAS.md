@@ -22,6 +22,7 @@ Consolidado em 12/12/2026 a partir do histórico integral de planejamento e das 
 | Projeto GBA/ROM | Superada | Abandonado em favor de jogo mobile sem as limitações do GBA. |
 | Uso pessoal e privado | Confirmada no histórico | O usuário declarou que não pretende vender nem distribuir. Não elimina direitos de terceiros. |
 | `Projeto Aurora` como nome oficial | Pendente | Foi criado pelo assistente e explicitamente não aprovado. É apenas identificador de trabalho, embora o usuário atual o utilize. |
+| `Crie seu Tamer` como nome do construtor do protagonista | Confirmada atual | Aprovado explicitamente pelo usuário em 13/12/2026; não define nome, aparência ou história canônica do protagonista. |
 
 ## Propriedade criativa
 

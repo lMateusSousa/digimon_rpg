@@ -4,6 +4,7 @@
 
 - Projeto Godot 4 criado.
 - Laboratório usa conceito visual provisório original em pixel art detalhada, com colisões alinhadas às grandes áreas e iluminação ambiental pulsante; ainda não é um tileset final.
+- `Crie seu Tamer` permite nome e aparência em camadas, mostra caminhada nas quatro direções, aplica o avatar imediatamente à exploração e persiste o perfil no save versão 4.
 - Cena principal de laboratório offline.
 - Personagem placeholder com movimento por `WASD` e setas.
 - Interação de exploração por `E`, `Enter` ou botão clicável/toque, com seleção por proximidade.

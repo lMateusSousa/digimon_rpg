@@ -55,11 +55,6 @@ func nearest_interactable() -> Area2D:
 
 
 func _draw() -> void:
-	# Avatar técnico: não representa protagonista ou criatura canônica.
-	draw_circle(Vector2.ZERO, 16.0, Color("55d6be"))
-	draw_circle(Vector2(0.0, -3.0), 8.0, Color("10273d"))
-	draw_circle(Vector2(-3.0, -5.0), 1.5, Color.WHITE)
-	draw_circle(Vector2(3.0, -5.0), 1.5, Color.WHITE)
-	draw_line(Vector2(-9.0, 13.0), Vector2(-9.0, 20.0), Color("55d6be"), 4.0)
-	draw_line(Vector2(9.0, 13.0), Vector2(9.0, 20.0), Color("55d6be"), 4.0)
+	# A apresentação é responsabilidade do TamerAvatar em camadas.
+	pass
 

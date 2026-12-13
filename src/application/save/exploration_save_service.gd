@@ -14,7 +14,8 @@ func save_position(
 	position: Vector2,
 	inventory_state: Dictionary = {},
 	party_state: Array[Dictionary] = [],
-	missions_state: Array[Dictionary] = []
+	missions_state: Array[Dictionary] = [],
+	player_profile_state: Dictionary = {}
 ) -> Error:
 	if _repository == null or scene_path.is_empty():
 		return ERR_INVALID_PARAMETER
@@ -28,6 +29,7 @@ func save_position(
 	snapshot.inventory_state = inventory_state.duplicate(true)
 	snapshot.party_state = party_state.duplicate(true)
 	snapshot.missions_state = missions_state.duplicate(true)
+	snapshot.player_profile_state = player_profile_state.duplicate(true)
 	return _repository.save(snapshot)
 
 

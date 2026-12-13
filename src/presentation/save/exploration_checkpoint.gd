@@ -23,8 +23,19 @@ func _on_body_entered(body: Node2D) -> void:
 	if current_scene == null or current_scene.scene_file_path.is_empty():
 		save_completed.emit(ERR_DOES_NOT_EXIST)
 		return
+	var inventory_state := {}
+	var party_state: Array[Dictionary] = []
+	var missions_state: Array[Dictionary] = []
+	var player_profile_state := {}
+	var game_session := get_node_or_null("/root/GameSession")
+	if game_session != null:
+		inventory_state = game_session.call("inventory_to_dict")
+		party_state = game_session.call("creatures_to_array")
+		missions_state = game_session.call("missions_to_array")
+		player_profile_state = game_session.call("tamer_profile_to_dict")
 	var error := _service.save_position(
-		AUTOSAVE_SLOT, current_scene.scene_file_path, body.global_position
+		AUTOSAVE_SLOT, current_scene.scene_file_path, body.global_position,
+		inventory_state, party_state, missions_state, player_profile_state
 	)
 	save_completed.emit(error)
 

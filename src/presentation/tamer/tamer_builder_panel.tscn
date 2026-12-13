@@ -1,0 +1,135 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://src/presentation/tamer/tamer_builder_panel.gd" id="1_panel"]
+[ext_resource type="Resource" path="res://data/technical/tamer/technical_tamer_catalog.tres" id="2_catalog"]
+[ext_resource type="PackedScene" path="res://src/presentation/tamer/tamer_avatar.tscn" id="3_avatar"]
+
+[sub_resource type="StyleBoxFlat" id="Style_panel"]
+bg_color = Color(0.035, 0.071, 0.118, 0.99)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.31, 0.84, 0.75, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="TamerBuilderPanel" type="PanelContainer"]
+visible = false
+theme_override_styles/panel = SubResource("Style_panel")
+script = ExtResource("1_panel")
+catalog = ExtResource("2_catalog")
+
+[node name="Content" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="Title" type="Label" parent="Content"]
+layout_mode = 2
+text = "CRIE SEU TAMER"
+horizontal_alignment = 1
+
+[node name="Notice" type="Label" parent="Content"]
+layout_mode = 2
+text = "VISUAL TÉCNICO EM CAMADAS • ARTE SUBSTITUÍVEL"
+horizontal_alignment = 1
+modulate = Color(1, 0.745, 0.36, 1)
+
+[node name="PreviewArea" type="Control" parent="Content"]
+custom_minimum_size = Vector2(540, 125)
+layout_mode = 2
+
+[node name="Preview" parent="Content/PreviewArea" instance=ExtResource("3_avatar")]
+position = Vector2(270, 74)
+scale = Vector2(3, 3)
+preview_mode = true
+
+[node name="Options" type="GridContainer" parent="Content"]
+layout_mode = 2
+columns = 4
+
+[node name="NameLabel" type="Label" parent="Content/Options"]
+layout_mode = 2
+text = "NOME"
+
+[node name="Name" type="LineEdit" parent="Content/Options"]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+max_length = 24
+text = "Tamer"
+
+[node name="SkinLabel" type="Label" parent="Content/Options"]
+layout_mode = 2
+text = "PELE"
+
+[node name="Skin" type="OptionButton" parent="Content/Options"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+
+[node name="HairStyleLabel" type="Label" parent="Content/Options"]
+layout_mode = 2
+text = "CABELO"
+
+[node name="HairStyle" type="OptionButton" parent="Content/Options"]
+layout_mode = 2
+
+[node name="HairColorLabel" type="Label" parent="Content/Options"]
+layout_mode = 2
+text = "COR DO CABELO"
+
+[node name="HairColor" type="OptionButton" parent="Content/Options"]
+layout_mode = 2
+
+[node name="OutfitStyleLabel" type="Label" parent="Content/Options"]
+layout_mode = 2
+text = "ROUPA"
+
+[node name="OutfitStyle" type="OptionButton" parent="Content/Options"]
+layout_mode = 2
+
+[node name="OutfitColorLabel" type="Label" parent="Content/Options"]
+layout_mode = 2
+text = "COR DA ROUPA"
+
+[node name="OutfitColor" type="OptionButton" parent="Content/Options"]
+layout_mode = 2
+
+[node name="AccentLabel" type="Label" parent="Content/Options"]
+layout_mode = 2
+text = "DESTAQUE"
+
+[node name="Accent" type="OptionButton" parent="Content/Options"]
+layout_mode = 2
+
+[node name="AccessoryLabel" type="Label" parent="Content/Options"]
+layout_mode = 2
+text = "ACESSÓRIO"
+
+[node name="Accessory" type="OptionButton" parent="Content/Options"]
+layout_mode = 2
+
+[node name="Actions" type="HBoxContainer" parent="Content"]
+layout_mode = 2
+alignment = 1
+
+[node name="Randomize" type="Button" parent="Content/Actions"]
+custom_minimum_size = Vector2(180, 48)
+layout_mode = 2
+text = "ALEATORIZAR"
+
+[node name="Apply" type="Button" parent="Content/Actions"]
+custom_minimum_size = Vector2(180, 48)
+layout_mode = 2
+text = "APLICAR TAMER"
+
+[node name="Status" type="Label" parent="Content"]
+layout_mode = 2
+text = "A PRÉVIA GIRA PELAS QUATRO DIREÇÕES"
+horizontal_alignment = 1
+
+[node name="Close" type="Button" parent="Content"]
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 2
+text = "FECHAR"

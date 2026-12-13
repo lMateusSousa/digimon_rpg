@@ -4,10 +4,13 @@ var inventory := InventoryState.new()
 var creatures: Array[CreaturePersistentState] = []
 var mission_tracker := MissionTracker.new()
 var mission_definitions: Dictionary[StringName, MissionDefinition] = {}
+var tamer_profile := TamerProfile.new()
 
 
 func _ready() -> void:
 	# Estado exclusivamente técnico para exercitar UI e persistência antes do conteúdo canônico.
+	if not tamer_profile.is_valid():
+		tamer_profile.display_name = "Tamer"
 	if creatures.is_empty():
 		creatures.append(_create_technical_creature(&"technical_creature", 2, 1))
 		creatures.append(_create_technical_creature(&"technical_creature_2", 1, 2))
@@ -60,6 +63,16 @@ func replace_missions(data: Array[Dictionary]) -> void:
 
 func record_mission_event(event_id: StringName, amount: int = 1) -> void:
 	mission_tracker.record_event(mission_definitions, event_id, amount)
+
+
+func tamer_profile_to_dict() -> Dictionary:
+	return tamer_profile.to_dict()
+
+
+func replace_tamer_profile(data: Dictionary) -> void:
+	var restored := TamerProfile.from_dict(data)
+	if restored.is_valid():
+		tamer_profile = restored
 
 
 func _create_technical_creature(

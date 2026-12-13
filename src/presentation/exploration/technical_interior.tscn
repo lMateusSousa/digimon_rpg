@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://src/presentation/exploration/technical_interior.gd" id="1_world"]
 [ext_resource type="Script" path="res://src/presentation/exploration/lab_player.gd" id="2_player"]
@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://src/presentation/exploration/technical_follower.gd" id="6_follower"]
 [ext_resource type="PackedScene" path="res://src/presentation/inventory/inventory_panel.tscn" id="7_inventory"]
 [ext_resource type="PackedScene" path="res://src/presentation/input/virtual_joystick.tscn" id="8_joystick"]
+[ext_resource type="PackedScene" path="res://src/presentation/tamer/tamer_avatar.tscn" id="9_tamer_avatar"]
 
 [sub_resource type="CircleShape2D" id="CircleShape_player"]
 radius = 16.0
@@ -31,6 +32,8 @@ movement_bounds = Rect2(32, 32, 1088, 584)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
 shape = SubResource("CircleShape_player")
+
+[node name="TamerAvatar" parent="Player" instance=ExtResource("9_tamer_avatar")]
 
 [node name="InteractionDetector" type="Area2D" parent="Player"]
 collision_layer = 0

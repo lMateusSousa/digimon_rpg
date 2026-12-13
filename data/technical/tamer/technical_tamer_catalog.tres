@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TamerCustomizationCatalog" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/domain/tamer/tamer_customization_catalog.gd" id="1_catalog"]
+
+[resource]
+script = ExtResource("1_catalog")
+skin_tones = Array[Color]([Color(0.98, 0.78, 0.62, 1), Color(0.78, 0.52, 0.34, 1), Color(0.48, 0.29, 0.20, 1), Color(0.25, 0.14, 0.11, 1)])
+hair_styles = Array[StringName]([&"technical_short", &"technical_layered", &"technical_long"])
+hair_colors = Array[Color]([Color(0.10, 0.08, 0.12, 1), Color(0.28, 0.15, 0.08, 1), Color(0.76, 0.59, 0.26, 1), Color(0.14, 0.36, 0.48, 1)])
+outfit_styles = Array[StringName]([&"technical_jacket", &"technical_suit", &"technical_hoodie"])
+outfit_colors = Array[Color]([Color(0.12, 0.32, 0.52, 1), Color(0.20, 0.55, 0.48, 1), Color(0.48, 0.24, 0.58, 1), Color(0.70, 0.28, 0.18, 1)])
+accent_colors = Array[Color]([Color(0.31, 0.84, 0.75, 1), Color(0.96, 0.61, 0.20, 1), Color(0.60, 0.38, 0.92, 1), Color(0.86, 0.88, 0.92, 1)])
+accessories = Array[StringName]([&"none", &"technical_glasses", &"technical_headset"])
