@@ -20,10 +20,18 @@ func _on_body_entered(body: Node2D) -> void:
 
 
 func _change_scene() -> void:
-	var error := get_tree().change_scene_to_file(destination_scene)
+	var coop_session := get_node_or_null("/root/CoopSession")
+	var error := ERR_UNAVAILABLE
+	if coop_session != null:
+		error = coop_session.call(
+			"request_scene_transition", &"scene", destination_scene
+		)
+	else:
+		error = get_tree().change_scene_to_file(destination_scene)
 	if error != OK:
 		_transition_pending = false
-		push_error("Falha na transição técnica: %s" % error_string(error))
+		if error != ERR_UNAUTHORIZED:
+			push_error("Falha na transição técnica: %s" % error_string(error))
 
 
 func _draw() -> void:

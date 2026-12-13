@@ -17,17 +17,23 @@ func _on_body_entered(body: Node2D) -> void:
 	if _triggered or body is not LabPlayer:
 		return
 	_triggered = true
-	var game_flow := get_node_or_null("/root/GameFlow")
-	if game_flow == null:
+	var coop_session := get_node_or_null("/root/CoopSession")
+	if coop_session == null:
 		_triggered = false
-		push_error("GameFlow não está disponível para iniciar o encontro técnico.")
+		push_error("CoopSession não está disponível para iniciar o encontro técnico.")
 		return
-	var error: Error = game_flow.call(
-		"enter_battle", battle_scene_path, return_scene_path, return_position
+	var error: Error = coop_session.call(
+		"request_scene_transition",
+		&"battle",
+		battle_scene_path,
+		Vector2.ZERO,
+		return_scene_path,
+		return_position
 	)
 	if error != OK:
 		_triggered = false
-		push_error("Falha ao iniciar encontro técnico: %s" % error_string(error))
+		if error != ERR_UNAUTHORIZED:
+			push_error("Falha ao iniciar encontro técnico: %s" % error_string(error))
 
 
 func _draw() -> void:

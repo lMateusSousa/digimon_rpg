@@ -17,6 +17,7 @@
 - Transporte ENet real permite hospedar e entrar por IP/porta entre processos, com anfitrião autoritativo, limite de quatro participantes, handshake versionado e permissão Android de internet.
 - Reconexão usa identidade estável, token temporário, janela configurável, snapshot e sequência antirrepetição; teste automatizado derruba e reconecta um processo cliente.
 - Presença de exploração é enviada ao anfitrião, validada e retransmitida; jogadores remotos aparecem como marcadores técnicos no mesmo mapa.
+- Passagens e encontros são iniciados somente pelo anfitrião; todos os processos carregam a mesma cena, confirmam prontidão e recebem um commit antes de iniciar a batalha.
 - Persistência híbrida grava campanha pelo fluxo normal do anfitrião e perfil local separado de parceiro/inventário para convidados, sem permitir que convidados gravem a campanha.
 - Conector online abstrato reserva convite/relay sem escolher provedor; IP direto depende de alcance UDP/NAT.
 - Estrutura em camadas e smoke test headless.

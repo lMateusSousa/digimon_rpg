@@ -18,7 +18,7 @@ Estado consolidado em 13/12/2026. `Implementado` significa fundação funcional 
 | Exportação Android | APK debug arm64 gerado e assinado | Teste em dispositivo, ícones finais, orientação e pacote oficial |
 | IA estratégica | Perfil determinístico implementado | Perfis por inimigo, chefes, memória e balanceamento |
 | Animações de batalha | Aproximação, impacto e retorno implementados | Sprites, tempos e efeitos finais |
-| Multiplayer local | ENet real entre processos, host autoritativo, quatro vagas, presença e reconexão testados | Sincronização autoritativa de batalhas, missões e transições completas; testes de latência |
+| Multiplayer local | ENet real entre processos, host autoritativo, quatro vagas, presença, reconexão e entrada/transição de batalha testados | Comandos e resultados dos turnos, missões cooperativas e testes de latência |
 | Multiplayer online | IP direto e contrato substituível de convite/relay implementados | Provedor de relay/NAT, autenticação pública e custos operacionais |
 
 ## Limites preservados

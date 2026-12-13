@@ -49,6 +49,9 @@ func _ready() -> void:
 	defend_button.pressed.connect(_perform_defend)
 	item_button.pressed.connect(_choose_item)
 	return_button.pressed.connect(_return_to_exploration)
+	var coop_session := get_node_or_null("/root/CoopSession")
+	if coop_session != null:
+		await coop_session.call("wait_for_current_transition")
 	_setup_battle()
 	queue_redraw()
 
@@ -312,13 +315,16 @@ func _finish_action(result: ActionResult) -> void:
 
 
 func _return_to_exploration() -> void:
-	var game_flow := get_node_or_null("/root/GameFlow")
-	if game_flow == null:
+	var coop_session := get_node_or_null("/root/CoopSession")
+	if coop_session == null:
 		log_label.text = "RETORNO INDISPONÍVEL"
 		return
-	var error: Error = game_flow.call("return_from_battle")
+	var error: Error = coop_session.call("request_battle_return")
 	if error != OK:
-		log_label.text = "RETORNO INDISPONÍVEL"
+		log_label.text = (
+			"AGUARDANDO O ANFITRIÃO" if error == ERR_UNAUTHORIZED
+			else "RETORNO INDISPONÍVEL"
+		)
 
 
 func _autosave_after_battle() -> void:
