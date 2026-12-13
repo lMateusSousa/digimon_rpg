@@ -1,24 +1,24 @@
 class_name TamerBuilderPanel
-extends PanelContainer
+extends Control
 
 signal profile_applied(profile: TamerProfile)
 signal closed
 
 @export var catalog: TamerCustomizationCatalog
 
-@onready var name_edit: LineEdit = $Content/Options/Name
-@onready var skin_selector: OptionButton = $Content/Options/Skin
-@onready var hair_style_selector: OptionButton = $Content/Options/HairStyle
-@onready var hair_color_selector: OptionButton = $Content/Options/HairColor
-@onready var outfit_style_selector: OptionButton = $Content/Options/OutfitStyle
-@onready var outfit_color_selector: OptionButton = $Content/Options/OutfitColor
-@onready var accent_selector: OptionButton = $Content/Options/Accent
-@onready var accessory_selector: OptionButton = $Content/Options/Accessory
-@onready var preview: TamerAvatar = $Content/PreviewArea/Preview
-@onready var status_label: Label = $Content/Status
-@onready var randomize_button: Button = $Content/Actions/Randomize
-@onready var apply_button: Button = $Content/Actions/Apply
-@onready var close_button: Button = $Content/Close
+@onready var name_edit: LineEdit = $Panel/Margin/Content/Body/Options/Fields/Name
+@onready var skin_selector: OptionButton = $Panel/Margin/Content/Body/Options/Fields/Skin
+@onready var hair_style_selector: OptionButton = $Panel/Margin/Content/Body/Options/Fields/HairStyle
+@onready var hair_color_selector: OptionButton = $Panel/Margin/Content/Body/Options/Fields/HairColor
+@onready var outfit_style_selector: OptionButton = $Panel/Margin/Content/Body/Options/Fields/OutfitStyle
+@onready var outfit_color_selector: OptionButton = $Panel/Margin/Content/Body/Options/Fields/OutfitColor
+@onready var accent_selector: OptionButton = $Panel/Margin/Content/Body/Options/Fields/Accent
+@onready var accessory_selector: OptionButton = $Panel/Margin/Content/Body/Options/Fields/Accessory
+@onready var preview: TamerAvatar = $Panel/Margin/Content/Body/PreviewCard/Preview
+@onready var status_label: Label = $Panel/Margin/Content/Status
+@onready var randomize_button: Button = $Panel/Margin/Content/Actions/Randomize
+@onready var apply_button: Button = $Panel/Margin/Content/Actions/Apply
+@onready var close_button: Button = $Panel/Margin/Content/Actions/Close
 
 var _selectors: Array[OptionButton] = []
 

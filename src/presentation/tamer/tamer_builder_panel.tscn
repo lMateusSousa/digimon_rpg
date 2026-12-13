@@ -1,135 +1,228 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://src/presentation/tamer/tamer_builder_panel.gd" id="1_panel"]
 [ext_resource type="Resource" path="res://data/technical/tamer/technical_tamer_catalog.tres" id="2_catalog"]
 [ext_resource type="PackedScene" path="res://src/presentation/tamer/tamer_avatar.tscn" id="3_avatar"]
 
-[sub_resource type="StyleBoxFlat" id="Style_panel"]
+[sub_resource type="StyleBoxFlat" id="Style_main"]
 bg_color = Color(0.035, 0.071, 0.118, 0.99)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.31, 0.84, 0.75, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 16
+
+[sub_resource type="StyleBoxFlat" id="Style_preview"]
+bg_color = Color(0.018, 0.035, 0.063, 0.96)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.31, 0.84, 0.75, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
+border_color = Color(0.18, 0.43, 0.55, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
-[node name="TamerBuilderPanel" type="PanelContainer"]
+[sub_resource type="LabelSettings" id="Label_title"]
+font_size = 28
+font_color = Color(0.31, 0.84, 0.75, 1)
+
+[node name="TamerBuilderPanel" type="Control"]
 visible = false
-theme_override_styles/panel = SubResource("Style_panel")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
 script = ExtResource("1_panel")
 catalog = ExtResource("2_catalog")
 
-[node name="Content" type="VBoxContainer" parent="."]
-layout_mode = 2
-theme_override_constants/separation = 7
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+color = Color(0.008, 0.016, 0.031, 0.82)
 
-[node name="Title" type="Label" parent="Content"]
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -410.0
+offset_top = -295.0
+offset_right = 410.0
+offset_bottom = 295.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("Style_main")
+
+[node name="Margin" type="MarginContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 20
+
+[node name="Content" type="VBoxContainer" parent="Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="Panel/Margin/Content"]
 layout_mode = 2
 text = "CRIE SEU TAMER"
+label_settings = SubResource("Label_title")
 horizontal_alignment = 1
 
-[node name="Notice" type="Label" parent="Content"]
+[node name="Subtitle" type="Label" parent="Panel/Margin/Content"]
 layout_mode = 2
-text = "VISUAL TÉCNICO EM CAMADAS • ARTE SUBSTITUÍVEL"
+text = "MONTE SUA IDENTIDADE PARA A EXPLORAÇÃO"
 horizontal_alignment = 1
-modulate = Color(1, 0.745, 0.36, 1)
+modulate = Color(0.69, 0.76, 0.84, 1)
 
-[node name="PreviewArea" type="Control" parent="Content"]
-custom_minimum_size = Vector2(540, 125)
+[node name="Divider" type="HSeparator" parent="Panel/Margin/Content"]
 layout_mode = 2
 
-[node name="Preview" parent="Content/PreviewArea" instance=ExtResource("3_avatar")]
-position = Vector2(270, 74)
-scale = Vector2(3, 3)
+[node name="Body" type="HBoxContainer" parent="Panel/Margin/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+
+[node name="PreviewCard" type="PanelContainer" parent="Panel/Margin/Content/Body"]
+custom_minimum_size = Vector2(300, 360)
+layout_mode = 2
+theme_override_styles/panel = SubResource("Style_preview")
+
+[node name="PreviewTitle" type="Label" parent="Panel/Margin/Content/Body/PreviewCard"]
+layout_mode = 2
+text = "PRÉVIA ANIMADA\n\n\n\n\n\n\n\nFRENTE  •  LADO  •  COSTAS"
+horizontal_alignment = 1
+vertical_alignment = 1
+modulate = Color(0.56, 0.7, 0.78, 1)
+
+[node name="Preview" parent="Panel/Margin/Content/Body/PreviewCard" instance=ExtResource("3_avatar")]
+position = Vector2(150, 202)
+scale = Vector2(5, 5)
 preview_mode = true
 
-[node name="Options" type="GridContainer" parent="Content"]
+[node name="Options" type="VBoxContainer" parent="Panel/Margin/Content/Body"]
 layout_mode = 2
-columns = 4
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
 
-[node name="NameLabel" type="Label" parent="Content/Options"]
+[node name="OptionsTitle" type="Label" parent="Panel/Margin/Content/Body/Options"]
+layout_mode = 2
+text = "PERSONALIZAÇÃO"
+theme_override_font_sizes/font_size = 18
+
+[node name="Fields" type="GridContainer" parent="Panel/Margin/Content/Body/Options"]
+layout_mode = 2
+columns = 2
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 7
+
+[node name="NameLabel" type="Label" parent="Panel/Margin/Content/Body/Options/Fields"]
 layout_mode = 2
 text = "NOME"
 
-[node name="Name" type="LineEdit" parent="Content/Options"]
-custom_minimum_size = Vector2(170, 0)
+[node name="Name" type="LineEdit" parent="Panel/Margin/Content/Body/Options/Fields"]
+custom_minimum_size = Vector2(270, 40)
 layout_mode = 2
 max_length = 24
 text = "Tamer"
 
-[node name="SkinLabel" type="Label" parent="Content/Options"]
+[node name="SkinLabel" type="Label" parent="Panel/Margin/Content/Body/Options/Fields"]
 layout_mode = 2
-text = "PELE"
+text = "TOM DE PELE"
 
-[node name="Skin" type="OptionButton" parent="Content/Options"]
-custom_minimum_size = Vector2(150, 0)
+[node name="Skin" type="OptionButton" parent="Panel/Margin/Content/Body/Options/Fields"]
+custom_minimum_size = Vector2(270, 40)
 layout_mode = 2
 
-[node name="HairStyleLabel" type="Label" parent="Content/Options"]
+[node name="HairStyleLabel" type="Label" parent="Panel/Margin/Content/Body/Options/Fields"]
 layout_mode = 2
 text = "CABELO"
 
-[node name="HairStyle" type="OptionButton" parent="Content/Options"]
+[node name="HairStyle" type="OptionButton" parent="Panel/Margin/Content/Body/Options/Fields"]
+custom_minimum_size = Vector2(270, 40)
 layout_mode = 2
 
-[node name="HairColorLabel" type="Label" parent="Content/Options"]
+[node name="HairColorLabel" type="Label" parent="Panel/Margin/Content/Body/Options/Fields"]
 layout_mode = 2
 text = "COR DO CABELO"
 
-[node name="HairColor" type="OptionButton" parent="Content/Options"]
+[node name="HairColor" type="OptionButton" parent="Panel/Margin/Content/Body/Options/Fields"]
+custom_minimum_size = Vector2(270, 40)
 layout_mode = 2
 
-[node name="OutfitStyleLabel" type="Label" parent="Content/Options"]
+[node name="OutfitStyleLabel" type="Label" parent="Panel/Margin/Content/Body/Options/Fields"]
 layout_mode = 2
 text = "ROUPA"
 
-[node name="OutfitStyle" type="OptionButton" parent="Content/Options"]
+[node name="OutfitStyle" type="OptionButton" parent="Panel/Margin/Content/Body/Options/Fields"]
+custom_minimum_size = Vector2(270, 40)
 layout_mode = 2
 
-[node name="OutfitColorLabel" type="Label" parent="Content/Options"]
+[node name="OutfitColorLabel" type="Label" parent="Panel/Margin/Content/Body/Options/Fields"]
 layout_mode = 2
 text = "COR DA ROUPA"
 
-[node name="OutfitColor" type="OptionButton" parent="Content/Options"]
+[node name="OutfitColor" type="OptionButton" parent="Panel/Margin/Content/Body/Options/Fields"]
+custom_minimum_size = Vector2(270, 40)
 layout_mode = 2
 
-[node name="AccentLabel" type="Label" parent="Content/Options"]
+[node name="AccentLabel" type="Label" parent="Panel/Margin/Content/Body/Options/Fields"]
 layout_mode = 2
-text = "DESTAQUE"
+text = "COR DE DESTAQUE"
 
-[node name="Accent" type="OptionButton" parent="Content/Options"]
+[node name="Accent" type="OptionButton" parent="Panel/Margin/Content/Body/Options/Fields"]
+custom_minimum_size = Vector2(270, 40)
 layout_mode = 2
 
-[node name="AccessoryLabel" type="Label" parent="Content/Options"]
+[node name="AccessoryLabel" type="Label" parent="Panel/Margin/Content/Body/Options/Fields"]
 layout_mode = 2
 text = "ACESSÓRIO"
 
-[node name="Accessory" type="OptionButton" parent="Content/Options"]
+[node name="Accessory" type="OptionButton" parent="Panel/Margin/Content/Body/Options/Fields"]
+custom_minimum_size = Vector2(270, 40)
 layout_mode = 2
 
-[node name="Actions" type="HBoxContainer" parent="Content"]
+[node name="Status" type="Label" parent="Panel/Margin/Content"]
+layout_mode = 2
+text = "A PRÉVIA MOSTRA AUTOMATICAMENTE AS QUATRO DIREÇÕES"
+horizontal_alignment = 1
+modulate = Color(0.69, 0.76, 0.84, 1)
+
+[node name="Actions" type="HBoxContainer" parent="Panel/Margin/Content"]
 layout_mode = 2
 alignment = 1
+theme_override_constants/separation = 12
 
-[node name="Randomize" type="Button" parent="Content/Actions"]
+[node name="Randomize" type="Button" parent="Panel/Margin/Content/Actions"]
 custom_minimum_size = Vector2(180, 48)
 layout_mode = 2
 text = "ALEATORIZAR"
 
-[node name="Apply" type="Button" parent="Content/Actions"]
-custom_minimum_size = Vector2(180, 48)
+[node name="Apply" type="Button" parent="Panel/Margin/Content/Actions"]
+custom_minimum_size = Vector2(200, 48)
 layout_mode = 2
 text = "APLICAR TAMER"
 
-[node name="Status" type="Label" parent="Content"]
-layout_mode = 2
-text = "A PRÉVIA GIRA PELAS QUATRO DIREÇÕES"
-horizontal_alignment = 1
-
-[node name="Close" type="Button" parent="Content"]
-custom_minimum_size = Vector2(180, 44)
+[node name="Close" type="Button" parent="Panel/Margin/Content/Actions"]
+custom_minimum_size = Vector2(150, 48)
 layout_mode = 2
 text = "FECHAR"

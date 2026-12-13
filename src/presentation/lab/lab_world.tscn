@@ -228,10 +228,12 @@ offset_right = 826.0
 offset_bottom = 613.0
 
 [node name="TamerBuilderPanel" parent="Interface" instance=ExtResource("20_tamer_builder")]
-offset_left = 276.0
-offset_top = 18.0
-offset_right = 876.0
-offset_bottom = 630.0
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Margin" type="MarginContainer" parent="Interface"]
 anchors_preset = 15
