@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3]
+[gd_scene load_steps=27 format=3]
 
 [ext_resource type="Script" path="res://src/presentation/lab/lab_world.gd" id="1_world"]
 [ext_resource type="Script" path="res://src/presentation/exploration/lab_player.gd" id="2_player"]
@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" path="res://src/presentation/training/training_panel.tscn" id="13_training_panel"]
 [ext_resource type="Script" path="res://src/presentation/workshop/workshop_station.gd" id="14_workshop_station"]
 [ext_resource type="PackedScene" path="res://src/presentation/workshop/workshop_panel.tscn" id="15_workshop_panel"]
+[ext_resource type="PackedScene" path="res://src/presentation/multiplayer/network_lobby_panel.tscn" id="16_network_lobby"]
 
 [sub_resource type="CircleShape2D" id="CircleShape_player"]
 radius = 16.0
@@ -175,6 +176,12 @@ offset_top = 105.0
 offset_right = 836.0
 offset_bottom = 530.0
 
+[node name="NetworkLobbyPanel" parent="Interface" instance=ExtResource("16_network_lobby")]
+offset_left = 326.0
+offset_top = 35.0
+offset_right = 826.0
+offset_bottom = 613.0
+
 [node name="Margin" type="MarginContainer" parent="Interface"]
 anchors_preset = 15
 anchor_right = 1.0
@@ -222,6 +229,11 @@ custom_minimum_size = Vector2(180, 44)
 layout_mode = 2
 disabled = true
 text = "INTERAGIR"
+
+[node name="Network" type="Button" parent="Interface/Margin/Panel/Content"]
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 2
+text = "COOPERATIVO"
 
 [node name="Status" type="Label" parent="Interface/Margin/Panel/Content"]
 layout_mode = 2

@@ -8,6 +8,12 @@ if ($LASTEXITCODE -ne 0) {
     throw "A verificação Godot falhou com código $LASTEXITCODE."
 }
 
+Write-Host '== Rede entre processos =='
+& (Join-Path $PSScriptRoot 'test-network.ps1')
+if ($LASTEXITCODE -ne 0) {
+    throw "O teste de rede falhou com código $LASTEXITCODE."
+}
+
 Write-Host '== Python =='
 $python = Get-Command python -ErrorAction SilentlyContinue
 if ($null -eq $python -or $python.Source -like '*\WindowsApps\python.exe') {

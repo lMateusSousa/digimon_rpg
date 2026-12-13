@@ -1,0 +1,113 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/presentation/multiplayer/network_lobby_panel.gd" id="1_panel"]
+
+[sub_resource type="StyleBoxFlat" id="Style_panel"]
+bg_color = Color(0.035, 0.071, 0.118, 0.99)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.404, 0.718, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="NetworkLobbyPanel" type="PanelContainer"]
+visible = false
+theme_override_styles/panel = SubResource("Style_panel")
+script = ExtResource("1_panel")
+
+[node name="Content" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="Title" type="Label" parent="Content"]
+layout_mode = 2
+text = "COOPERATIVO TÉCNICO • ENET"
+
+[node name="Notice" type="Label" parent="Content"]
+layout_mode = 2
+text = "ANFITRIÃO AUTORITATIVO • ATÉ 4 JOGADORES"
+modulate = Color(0.404, 0.718, 1, 1)
+
+[node name="PlayerIdLabel" type="Label" parent="Content"]
+layout_mode = 2
+text = "IDENTIDADE ESTÁVEL"
+
+[node name="PlayerId" type="LineEdit" parent="Content"]
+layout_mode = 2
+text = "technical_host"
+placeholder_text = "technical_player"
+
+[node name="PartnerIdLabel" type="Label" parent="Content"]
+layout_mode = 2
+text = "PARCEIRO PERSISTENTE"
+
+[node name="PartnerId" type="LineEdit" parent="Content"]
+layout_mode = 2
+text = "technical_creature"
+
+[node name="AddressLabel" type="Label" parent="Content"]
+layout_mode = 2
+text = "ENDEREÇO DO ANFITRIÃO"
+
+[node name="Address" type="LineEdit" parent="Content"]
+layout_mode = 2
+text = "127.0.0.1"
+
+[node name="PortLabel" type="Label" parent="Content"]
+layout_mode = 2
+text = "PORTA UDP"
+
+[node name="Port" type="SpinBox" parent="Content"]
+layout_mode = 2
+min_value = 1024.0
+max_value = 65535.0
+value = 27840.0
+allow_greater = false
+allow_lesser = false
+
+[node name="ReconnectTokenLabel" type="Label" parent="Content"]
+layout_mode = 2
+text = "TOKEN DE RETORNO"
+
+[node name="ReconnectToken" type="LineEdit" parent="Content"]
+layout_mode = 2
+secret = true
+placeholder_text = "PREENCHIDO APÓS CONECTAR"
+
+[node name="Actions" type="HBoxContainer" parent="Content"]
+layout_mode = 2
+
+[node name="Host" type="Button" parent="Content/Actions"]
+custom_minimum_size = Vector2(130, 48)
+layout_mode = 2
+text = "HOSPEDAR"
+
+[node name="Join" type="Button" parent="Content/Actions"]
+custom_minimum_size = Vector2(130, 48)
+layout_mode = 2
+text = "ENTRAR"
+
+[node name="Disconnect" type="Button" parent="Content/Actions"]
+custom_minimum_size = Vector2(130, 48)
+layout_mode = 2
+disabled = true
+text = "DESCONECTAR"
+
+[node name="Roster" type="Label" parent="Content"]
+layout_mode = 2
+text = "PARTICIPANTES: OFFLINE"
+autowrap_mode = 2
+
+[node name="Status" type="Label" parent="Content"]
+layout_mode = 2
+text = "PRONTO PARA REDE LOCAL OU IP DIRETO"
+autowrap_mode = 2
+
+[node name="Close" type="Button" parent="Content"]
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 2
+text = "FECHAR"

@@ -82,9 +82,19 @@ const REQUIRED_RESOURCES := [
 	"res://src/application/multiplayer/network_envelope.gd",
 	"res://src/application/multiplayer/session_participant.gd",
 	"res://src/application/multiplayer/session_roster.gd",
+	"res://src/application/multiplayer/command_sequence_guard.gd",
+	"res://src/application/multiplayer/reconnect_registry.gd",
+	"res://src/application/multiplayer/coop_persistence_bundle.gd",
+	"res://src/application/multiplayer/coop_persistence_service.gd",
+	"res://src/infrastructure/persistence/coop_profile_load_result.gd",
+	"res://src/infrastructure/persistence/local_coop_profile_repository.gd",
 	"res://src/infrastructure/network/local_session_hub.gd",
 	"res://src/infrastructure/network/in_memory_session_transport.gd",
 	"res://src/infrastructure/network/online_session_connector.gd",
+	"res://src/infrastructure/network/enet_session_transport.gd",
+	"res://src/application/multiplayer/coop_session_coordinator.gd",
+	"res://src/presentation/multiplayer/network_lobby_panel.tscn",
+	"res://src/presentation/multiplayer/remote_player_marker.gd",
 ]
 
 

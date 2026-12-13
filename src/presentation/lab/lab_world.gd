@@ -16,6 +16,11 @@ const LAB_SIZE := Vector2i(1600, 900)
 @onready var workshop_station: WorkshopStation = $TechnicalWorkshopStation
 @onready var workshop_panel: WorkshopPanel = $Interface/WorkshopPanel
 @onready var inventory_panel: InventoryPanel = $Interface/InventoryPanel
+@onready var network_button: Button = $Interface/Margin/Panel/Content/Network
+@onready var network_lobby: NetworkLobbyPanel = $Interface/NetworkLobbyPanel
+
+var _presence_elapsed := 0.0
+var _remote_markers: Dictionary[StringName, RemotePlayerMarker] = {}
 
 
 func _ready() -> void:
@@ -35,14 +40,27 @@ func _ready() -> void:
 	workshop_panel.status_changed.connect(_on_workshop_status_changed)
 	workshop_panel.inventory_changed.connect(inventory_panel.refresh)
 	workshop_panel.closed.connect(_on_workshop_panel_closed)
+	network_button.pressed.connect(_on_network_requested)
+	network_lobby.closed.connect(_on_network_panel_closed)
+	var coop_session := get_node("/root/CoopSession")
+	coop_session.remote_presence_changed.connect(_on_remote_presence_changed)
+	coop_session.roster_changed.connect(_on_network_roster_changed)
 	queue_redraw()
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	coordinates_label.text = "POSIÇÃO  %04d, %04d" % [
 		player.global_position.x, player.global_position.y
 	]
 	interact_button.disabled = not player.has_nearby_interactable()
+	_presence_elapsed += delta
+	if _presence_elapsed >= 0.1:
+		_presence_elapsed = 0.0
+		var network_session: EnetSessionTransport = get_node("/root/NetworkSession")
+		if network_session.has_active_connection():
+			get_node("/root/CoopSession").call(
+				"submit_presence", scene_file_path, player.global_position
+			)
 
 
 func _on_interaction_completed(response: String) -> void:
@@ -85,6 +103,46 @@ func _on_workshop_status_changed(message: String) -> void:
 
 func _on_workshop_panel_closed() -> void:
 	player.set_physics_process(true)
+
+
+func _on_network_requested() -> void:
+	network_lobby.open()
+	player.set_physics_process(false)
+	player.velocity = Vector2.ZERO
+
+
+func _on_network_panel_closed() -> void:
+	player.set_physics_process(true)
+
+
+func _on_remote_presence_changed(stable_player_id: StringName, presence: Dictionary) -> void:
+	var coop_session := get_node("/root/CoopSession")
+	if stable_player_id == coop_session.call("local_stable_player_id"):
+		return
+	var stored_position: Array = presence.get("position", [])
+	if stored_position.size() != 2:
+		return
+	var position := Vector2(float(stored_position[0]), float(stored_position[1]))
+	var marker := _remote_markers.get(stable_player_id) as RemotePlayerMarker
+	if marker == null:
+		marker = RemotePlayerMarker.new()
+		marker.configure(stable_player_id, position)
+		_remote_markers[stable_player_id] = marker
+		add_child(marker)
+	marker.update_presence(str(presence.get("scene_path", "")), position, scene_file_path)
+
+
+func _on_network_roster_changed(participants: Array[Dictionary]) -> void:
+	var active_ids: Dictionary[StringName, bool] = {}
+	for participant in participants:
+		if participant.get("connected", false):
+			active_ids[StringName(str(participant.get("stable_player_id", "")))] = true
+	for stable_id in _remote_markers.keys():
+		if active_ids.has(stable_id):
+			continue
+		var marker := _remote_markers[stable_id] as RemotePlayerMarker
+		marker.queue_free()
+		_remote_markers.erase(stable_id)
 
 
 func _draw() -> void:

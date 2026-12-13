@@ -328,12 +328,13 @@ O universo original precisa definir nomes de estágios, número de estágios e s
 
 ### 12.2 Pendências de design/rede
 
+- Decisão técnica aprovada em 13/12/2026: anfitrião autoritativo, persistência híbrida, reconexão por identidade/token/snapshot/sequência e encerramento seguro se o anfitrião cair.
 - como a equipe determinada pela história acomoda parceiros dos convidados;
-- quais estados dos convidados persistem e onde;
+- política detalhada de mesclagem para cada estado persistente dos convidados;
 - como decisões do anfitrião afetam memórias/vínculos de convidados;
 - entrada durante missão/batalha;
-- reconexão, desconexão e substituição por IA;
-- autoridade de combate e exploração;
+- regras de substituição por IA após desconexão; a reconexão técnica básica já foi aprovada;
+- validações específicas da autoridade em cada sistema de combate e exploração;
 - conflitos de save, versão e conteúdo;
 - tecnologia de convite/NAT/relay e custo operacional;
 - se anfitrião P2P é apenas protótipo ou arquitetura final.
@@ -423,7 +424,7 @@ Essa tabela não autoriza usar Digimon no jogo atual. Ela registra o trabalho hi
 - moeda, preços, recompensas e ritmo econômico;
 - protagonista, história, mundo, criaturas, técnicas, itens e missões canônicas;
 - resolução, orientação, escala, UI e requisitos mínimos Android;
-- arquitetura final de rede e persistência cooperativa.
+- provedor de relay/NAT, autenticação pública e políticas detalhadas de mesclagem cooperativa.
 
 ## 17. Fora de escopo ou não confirmado
 
@@ -439,7 +440,7 @@ Antes de implementar funcionalidade, o usuário deve validar esta reconstrução
 
 1. confirmar o status do nome provisório;
 2. confirmar quais regras Digimon viram sistemas originais, quais ficam adiadas e quais são removidas;
-3. resolver equipe solo/co-op e persistência de parceiros;
+3. resolver equipe solo/co-op e políticas narrativas de mesclagem dos parceiros; a divisão técnica da persistência já foi aprovada;
 4. confirmar o modelo de evolução original;
 5. confirmar a apresentação de batalha;
 6. aprovar a primeira criatura/conteúdo placeholder ou autorizar placeholders puramente técnicos.

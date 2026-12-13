@@ -1,6 +1,6 @@
 # Matriz de implementação
 
-Estado consolidado em 12/12/2026. `Implementado` significa fundação funcional e testada com conteúdo técnico; não significa conteúdo final ou balanceamento aprovado.
+Estado consolidado em 13/12/2026. `Implementado` significa fundação funcional e testada com conteúdo técnico; não significa conteúdo final ou balanceamento aprovado.
 
 | Sistema solicitado | Estado técnico | Ainda configurável ou pendente |
 |---|---|---|
@@ -18,8 +18,8 @@ Estado consolidado em 12/12/2026. `Implementado` significa fundação funcional 
 | Exportação Android | APK debug arm64 gerado e assinado | Teste em dispositivo, ícones finais, orientação e pacote oficial |
 | IA estratégica | Perfil determinístico implementado | Perfis por inimigo, chefes, memória e balanceamento |
 | Animações de batalha | Aproximação, impacto e retorno implementados | Sprites, tempos e efeitos finais |
-| Multiplayer local | Hub em memória para quatro participantes testado | Autoridade real, processos separados, latência e reconexão |
-| Multiplayer online | Contrato de convite/conexão criado | Provedor, relay/NAT, autenticação, custos e persistência |
+| Multiplayer local | ENet real entre processos, host autoritativo, quatro vagas, presença e reconexão testados | Sincronização autoritativa de batalhas, missões e transições completas; testes de latência |
+| Multiplayer online | IP direto e contrato substituível de convite/relay implementados | Provedor de relay/NAT, autenticação pública e custos operacionais |
 
 ## Limites preservados
 

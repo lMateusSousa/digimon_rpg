@@ -142,6 +142,11 @@ Consolidado em 12/12/2026 a partir do histórico integral de planejamento e das 
 - Inventário individual por jogador foi a regra aprovada no primeiro desenho de multiplayer.
 - Quando convidados saem, o anfitrião continua a campanha sozinho.
 - Hospedagem pelo jogador foi proposta como início técnico; relay/serviço de conexão foi reconhecido como necessidade futura, mas arquitetura final não foi aprovada.
+- Em 13/12/2026, foi aprovado o anfitrião da campanha como autoridade da sessão.
+- A persistência cooperativa é híbrida: anfitrião salva campanha/mundo; cada jogador salva parceiro e inventário individuais.
+- Reconexão usa identidade estável, token temporário, snapshot e sequência de comandos dentro de uma janela configurável.
+- A queda do anfitrião encerra a sessão cooperativa com segurança; migração de anfitrião fica adiada.
+- ENet entre processos é a primeira implementação real; relay/provedor de internet permanece substituível e ainda não foi escolhido.
 
 ## Arte e animação
 

@@ -20,6 +20,8 @@ config/features=PackedStringArray("4.7")
 
 GameFlow="*res://src/application/session/game_flow.gd"
 GameSession="*res://src/application/session/game_session.gd"
+NetworkSession="*res://src/infrastructure/network/enet_session_transport.gd"
+CoopSession="*res://src/application/multiplayer/coop_session_coordinator.gd"
 
 [display]
 

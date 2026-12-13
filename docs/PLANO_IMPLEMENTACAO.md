@@ -71,7 +71,7 @@ Antes de código de jogo:
 
 ## Fase 5 — cooperativo em rede local
 
-- Autoridade de sessão definida antes da implementação.
+- Autoridade da sessão definida: anfitrião da campanha, conforme ADR 0002.
 - Dois jogadores no mesmo mapa, depois expansão a quatro.
 - Sincronização de entrada na batalha e estado de combate.
 - Turnos e resolução comandados por autoridade, com mensagens determinísticas.

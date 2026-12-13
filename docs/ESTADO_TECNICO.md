@@ -13,8 +13,12 @@
 - Entrada desacoplada do controlador para futuro joystick virtual.
 - Joystick virtual de toque/mouse alimenta as mesmas ações de movimento do teclado, sem acoplar o personagem ao dispositivo.
 - Contrato de transporte e implementação offline.
-- Hub cooperativo em memória testa quatro participantes, entrada/saída e entrega de comandos versionados sem definir autoridade final.
-- Conector online abstrato reserva criação/entrada por convite sem escolher provedor, relay ou modelo P2P.
+- Hub cooperativo em memória permanece como test double rápido para quatro participantes; a autoridade real foi definida no ADR 0002.
+- Transporte ENet real permite hospedar e entrar por IP/porta entre processos, com anfitrião autoritativo, limite de quatro participantes, handshake versionado e permissão Android de internet.
+- Reconexão usa identidade estável, token temporário, janela configurável, snapshot e sequência antirrepetição; teste automatizado derruba e reconecta um processo cliente.
+- Presença de exploração é enviada ao anfitrião, validada e retransmitida; jogadores remotos aparecem como marcadores técnicos no mesmo mapa.
+- Persistência híbrida grava campanha pelo fluxo normal do anfitrião e perfil local separado de parceiro/inventário para convidados, sem permitir que convidados gravem a campanha.
+- Conector online abstrato reserva convite/relay sem escolher provedor; IP direto depende de alcance UDP/NAT.
 - Estrutura em camadas e smoke test headless.
 - Núcleo inicial de combate: elencos de 1–4 por lado, estado de HP/MP, técnicas com custo/recarga, ordem por Velocidade e ciclo de rodadas.
 - Testes de limite do elenco, iniciativa, remoção de derrotados, MP, recarga e recuperação.
