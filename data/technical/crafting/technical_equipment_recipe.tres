@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CraftingRecipe" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/domain/crafting/crafting_recipe.gd" id="1_recipe"]
+
+[resource]
+script = ExtResource("1_recipe")
+id = &"technical_equipment_recipe"
+ingredients = {"technical_material": 2}
+outputs = {"technical_equipment": 1}
+requires_station = true

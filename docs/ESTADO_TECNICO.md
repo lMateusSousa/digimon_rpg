@@ -39,6 +39,7 @@
 - Contrato de save evoluído para versão 2, mantendo carregamento compatível de snapshots da versão 1.
 - Estado persistente de criatura preparado para fadiga, estresse, motivação, confiança, afeto, respeito, personalidade dinâmica e memórias individuais.
 - Equipamentos usam slots e compatibilidades definidos em dados; fabricação usa receitas atômicas com exigência opcional de oficina.
+- Oficina técnica no mapa permite fabricar por receita, selecionar criatura, equipar, trocar e remover equipamento com devolução ao inventário; receita, slot e modificadores são recursos de dados placeholder.
 - Missões genéricas aceitam objetivos por eventos/contadores e preservam progresso.
 - Gatilho técnico no mapa registra evento de missão; progresso integra o save versão 3 com compatibilidade anterior.
 - XP individual usa tabela configurável; treinamento aplica atributos, condição, vínculo e personalidade por políticas de eficiência orientadas a dados.

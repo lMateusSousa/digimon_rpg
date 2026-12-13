@@ -39,6 +39,12 @@ static func _test_equipment_and_crafting(failures: Array[String]) -> void:
 	)
 	_expect(loadout.equipped_item(&"technical_slot") == equipment.id, "Loadout deveria registrar equipamento.", failures)
 	_expect(inventory.quantity(equipment.id) == 0, "Equipamento equipado deveria sair do inventário.", failures)
+	_expect(
+		EquipmentService.unequip_to_inventory(inventory, loadout, equipment.slot_id) == OK,
+		"Equipamento deveria poder retornar ao inventário.", failures
+	)
+	_expect(loadout.equipped_item(equipment.slot_id).is_empty(), "Remoção deveria liberar o slot.", failures)
+	_expect(inventory.quantity(equipment.id) == 1, "Equipamento removido deveria voltar ao inventário.", failures)
 
 
 static func _test_mission_progress(failures: Array[String]) -> void:

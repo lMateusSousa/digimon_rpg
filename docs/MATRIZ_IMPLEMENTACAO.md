@@ -4,8 +4,8 @@ Estado consolidado em 12/12/2026. `Implementado` significa fundação funcional 
 
 | Sistema solicitado | Estado técnico | Ainda configurável ou pendente |
 |---|---|---|
-| Equipamentos | Implementado e testado | Slots, compatibilidades, efeitos e conteúdo final |
-| Fabricação | Implementada e testada | Receitas, oficinas, custos e conteúdo final |
+| Equipamentos | Implementados, testados e integrados à oficina jogável | Slots, compatibilidades, efeitos e conteúdo final |
+| Fabricação | Implementada, testada e integrada à oficina jogável | Receitas, oficinas, custos e conteúdo final |
 | Missões, objetivos e gatilhos | Implementados e persistentes | Missões narrativas, recompensas, textos e consequências |
 | XP e progressão individual | Implementados por tabela e integrados ao fim da batalha por participação | Curva, limite de nível e pesos finais de cada contribuição |
 | Treinamento e condição | Implementados por definições e integrados a uma estação jogável de atividade/descanso | Atividades, valores e minigames finais |

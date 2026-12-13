@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3]
+[gd_scene load_steps=26 format=3]
 
 [ext_resource type="Script" path="res://src/presentation/lab/lab_world.gd" id="1_world"]
 [ext_resource type="Script" path="res://src/presentation/exploration/lab_player.gd" id="2_player"]
@@ -13,6 +13,8 @@
 [ext_resource type="Script" path="res://src/presentation/missions/mission_event_trigger.gd" id="11_mission"]
 [ext_resource type="Script" path="res://src/presentation/training/training_station.gd" id="12_training_station"]
 [ext_resource type="PackedScene" path="res://src/presentation/training/training_panel.tscn" id="13_training_panel"]
+[ext_resource type="Script" path="res://src/presentation/workshop/workshop_station.gd" id="14_workshop_station"]
+[ext_resource type="PackedScene" path="res://src/presentation/workshop/workshop_panel.tscn" id="15_workshop_panel"]
 
 [sub_resource type="CircleShape2D" id="CircleShape_player"]
 radius = 16.0
@@ -36,6 +38,9 @@ radius = 32.0
 size = Vector2(56, 56)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape_training"]
+size = Vector2(64, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape_workshop"]
 size = Vector2(64, 64)
 
 [sub_resource type="StyleBoxFlat" id="Style_panel"]
@@ -131,6 +136,13 @@ script = ExtResource("12_training_station")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TechnicalTrainingStation"]
 shape = SubResource("RectangleShape_training")
 
+[node name="TechnicalWorkshopStation" type="Area2D" parent="."]
+position = Vector2(500, 450)
+script = ExtResource("14_workshop_station")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TechnicalWorkshopStation"]
+shape = SubResource("RectangleShape_workshop")
+
 [node name="Interface" type="CanvasLayer" parent="."]
 
 [node name="SavePanel" parent="Interface" instance=ExtResource("6_save")]
@@ -156,6 +168,12 @@ offset_left = 326.0
 offset_top = 130.0
 offset_right = 826.0
 offset_bottom = 500.0
+
+[node name="WorkshopPanel" parent="Interface" instance=ExtResource("15_workshop_panel")]
+offset_left = 316.0
+offset_top = 105.0
+offset_right = 836.0
+offset_bottom = 530.0
 
 [node name="Margin" type="MarginContainer" parent="Interface"]
 anchors_preset = 15

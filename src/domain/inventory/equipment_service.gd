@@ -22,3 +22,20 @@ static func equip_from_inventory(
 	if not previous.is_empty():
 		inventory.add(previous)
 	return OK
+
+
+static func unequip_to_inventory(
+	inventory: InventoryState,
+	loadout: EquipmentLoadout,
+	slot_id: StringName
+) -> Error:
+	if inventory == null or loadout == null or slot_id.is_empty():
+		return ERR_INVALID_PARAMETER
+	var equipped_item := loadout.equipped_item(slot_id)
+	if equipped_item.is_empty():
+		return ERR_UNAVAILABLE
+	var item_id := loadout.unequip(slot_id)
+	var add_error := inventory.add(item_id)
+	if add_error != OK:
+		return add_error
+	return OK

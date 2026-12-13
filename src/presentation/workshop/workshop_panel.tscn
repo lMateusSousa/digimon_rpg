@@ -1,0 +1,78 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://src/presentation/workshop/workshop_panel.gd" id="1_panel"]
+[ext_resource type="Resource" path="res://data/technical/crafting/technical_equipment_recipe.tres" id="2_recipe"]
+[ext_resource type="Resource" path="res://data/technical/equipment/technical_equipment.tres" id="3_equipment"]
+
+[sub_resource type="StyleBoxFlat" id="Style_panel"]
+bg_color = Color(0.035, 0.071, 0.118, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.875, 0.561, 0.247, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="WorkshopPanel" type="PanelContainer"]
+visible = false
+theme_override_styles/panel = SubResource("Style_panel")
+script = ExtResource("1_panel")
+recipe = ExtResource("2_recipe")
+equipment = ExtResource("3_equipment")
+
+[node name="Content" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Content"]
+layout_mode = 2
+text = "OFICINA TÉCNICA • FABRICAÇÃO E EQUIPAMENTO"
+
+[node name="Notice" type="Label" parent="Content"]
+layout_mode = 2
+text = "RECEITA, SLOT E EFEITOS SÃO PLACEHOLDERS"
+modulate = Color(1, 0.745, 0.36, 1)
+
+[node name="Creature" type="OptionButton" parent="Content"]
+layout_mode = 2
+
+[node name="Recipe" type="Label" parent="Content"]
+layout_mode = 2
+autowrap_mode = 2
+
+[node name="Inventory" type="Label" parent="Content"]
+layout_mode = 2
+
+[node name="Equipment" type="Label" parent="Content"]
+layout_mode = 2
+autowrap_mode = 2
+
+[node name="Actions" type="HBoxContainer" parent="Content"]
+layout_mode = 2
+
+[node name="Craft" type="Button" parent="Content/Actions"]
+custom_minimum_size = Vector2(135, 50)
+layout_mode = 2
+text = "FABRICAR"
+
+[node name="Equip" type="Button" parent="Content/Actions"]
+custom_minimum_size = Vector2(135, 50)
+layout_mode = 2
+text = "EQUIPAR"
+
+[node name="Unequip" type="Button" parent="Content/Actions"]
+custom_minimum_size = Vector2(135, 50)
+layout_mode = 2
+text = "REMOVER"
+
+[node name="Status" type="Label" parent="Content"]
+layout_mode = 2
+text = "SELECIONE UMA OPERAÇÃO"
+
+[node name="Close" type="Button" parent="Content"]
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 2
+text = "FECHAR"

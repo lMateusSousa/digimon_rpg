@@ -13,6 +13,9 @@ const LAB_SIZE := Vector2i(1600, 900)
 @onready var mission_trigger: MissionEventTrigger = $TechnicalMissionTrigger
 @onready var training_station: TrainingStation = $TechnicalTrainingStation
 @onready var training_panel: TrainingPanel = $Interface/TrainingPanel
+@onready var workshop_station: WorkshopStation = $TechnicalWorkshopStation
+@onready var workshop_panel: WorkshopPanel = $Interface/WorkshopPanel
+@onready var inventory_panel: InventoryPanel = $Interface/InventoryPanel
 
 
 func _ready() -> void:
@@ -28,6 +31,10 @@ func _ready() -> void:
 	training_station.station_requested.connect(_on_training_station_requested)
 	training_panel.status_changed.connect(_on_training_status_changed)
 	training_panel.closed.connect(_on_training_panel_closed)
+	workshop_station.workshop_requested.connect(_on_workshop_requested)
+	workshop_panel.status_changed.connect(_on_workshop_status_changed)
+	workshop_panel.inventory_changed.connect(inventory_panel.refresh)
+	workshop_panel.closed.connect(_on_workshop_panel_closed)
 	queue_redraw()
 
 
@@ -63,6 +70,20 @@ func _on_training_status_changed(message: String) -> void:
 
 
 func _on_training_panel_closed() -> void:
+	player.set_physics_process(true)
+
+
+func _on_workshop_requested() -> void:
+	workshop_panel.open()
+	player.set_physics_process(false)
+	player.velocity = Vector2.ZERO
+
+
+func _on_workshop_status_changed(message: String) -> void:
+	status_label.text = message
+
+
+func _on_workshop_panel_closed() -> void:
 	player.set_physics_process(true)
 
 

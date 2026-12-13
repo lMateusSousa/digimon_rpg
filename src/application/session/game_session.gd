@@ -11,8 +11,10 @@ func _ready() -> void:
 	if creatures.is_empty():
 		creatures.append(_create_technical_creature(&"technical_creature", 2, 1))
 		creatures.append(_create_technical_creature(&"technical_creature_2", 1, 2))
-	if inventory.item_ids().is_empty():
+	if inventory.quantity(&"technical_recovery_item") <= 0:
 		inventory.add(&"technical_recovery_item", 2)
+	if inventory.quantity(&"technical_material") <= 0:
+		inventory.add(&"technical_material", 4)
 	if mission_definitions.is_empty():
 		var objective := ObjectiveDefinition.new()
 		objective.id = &"technical_objective"
