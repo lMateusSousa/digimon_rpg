@@ -2,6 +2,8 @@ extends SceneTree
 
 const REQUIRED_RESOURCES := [
 	"res://src/presentation/lab/lab_world.tscn",
+	"res://src/presentation/lab/lab_ambient_effects.gd",
+	"res://assets/concepts/provisional_lab_concept_v2.png",
 	"res://src/presentation/exploration/technical_interior.tscn",
 	"res://src/presentation/exploration/world_interactable.gd",
 	"res://src/presentation/exploration/area_transition.gd",

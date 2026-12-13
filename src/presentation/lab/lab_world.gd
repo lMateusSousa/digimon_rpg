@@ -146,9 +146,5 @@ func _on_network_roster_changed(participants: Array[Dictionary]) -> void:
 
 
 func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO, Vector2(LAB_SIZE)), Color("0b1728"), true)
-	for x in range(0, LAB_SIZE.x + 1, GRID_SIZE):
-		draw_line(Vector2(x, 0), Vector2(x, LAB_SIZE.y), Color("132a43"), 1.0)
-	for y in range(0, LAB_SIZE.y + 1, GRID_SIZE):
-		draw_line(Vector2(0, y), Vector2(LAB_SIZE.x, y), Color("132a43"), 1.0)
-	draw_rect(Rect2(16, 16, LAB_SIZE.x - 32, LAB_SIZE.y - 32), Color("55d6be"), false, 2.0)
+	# A imagem é um conceito provisório; a borda preserva os limites técnicos do mapa.
+	draw_rect(Rect2(16, 16, LAB_SIZE.x - 32, LAB_SIZE.y - 32), Color(0.33, 0.84, 0.75, 0.55), false, 2.0)

@@ -21,6 +21,9 @@ __pycache__/
 dist/
 *.egg-info/
 
+# Conceitos substituídos localmente
+assets/concepts/provisional_lab_concept_v1.png
+
 # Operating systems
 .DS_Store
 Thumbs.db

@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3]
+[gd_scene load_steps=33 format=3]
 
 [ext_resource type="Script" path="res://src/presentation/lab/lab_world.gd" id="1_world"]
 [ext_resource type="Script" path="res://src/presentation/exploration/lab_player.gd" id="2_player"]
@@ -16,6 +16,8 @@
 [ext_resource type="Script" path="res://src/presentation/workshop/workshop_station.gd" id="14_workshop_station"]
 [ext_resource type="PackedScene" path="res://src/presentation/workshop/workshop_panel.tscn" id="15_workshop_panel"]
 [ext_resource type="PackedScene" path="res://src/presentation/multiplayer/network_lobby_panel.tscn" id="16_network_lobby"]
+[ext_resource type="Texture2D" path="res://assets/concepts/provisional_lab_concept_v2.png" id="17_lab_concept"]
+[ext_resource type="Script" path="res://src/presentation/lab/lab_ambient_effects.gd" id="18_ambient"]
 
 [sub_resource type="CircleShape2D" id="CircleShape_player"]
 radius = 16.0
@@ -44,6 +46,18 @@ size = Vector2(64, 64)
 [sub_resource type="RectangleShape2D" id="RectangleShape_workshop"]
 size = Vector2(64, 64)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape_furniture_top_left"]
+size = Vector2(500, 270)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape_furniture_top_right"]
+size = Vector2(470, 240)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape_furniture_bottom_left"]
+size = Vector2(500, 250)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape_furniture_bottom_right"]
+size = Vector2(480, 250)
+
 [sub_resource type="StyleBoxFlat" id="Style_panel"]
 bg_color = Color(0.035, 0.071, 0.118, 0.94)
 border_width_left = 2
@@ -63,8 +77,35 @@ font_color = Color(0.333, 0.839, 0.745, 1)
 [node name="LabWorld" type="Node2D"]
 script = ExtResource("1_world")
 
-[node name="Player" type="CharacterBody2D" parent="."]
+[node name="ProvisionalLabConcept" type="Sprite2D" parent="."]
+show_behind_parent = true
 position = Vector2(800, 450)
+scale = Vector2(0.956938, 0.956429)
+texture = ExtResource("17_lab_concept")
+
+[node name="FurnitureCollision" type="StaticBody2D" parent="."]
+
+[node name="TopLeft" type="CollisionShape2D" parent="FurnitureCollision"]
+position = Vector2(330, 230)
+shape = SubResource("RectangleShape_furniture_top_left")
+
+[node name="TopRight" type="CollisionShape2D" parent="FurnitureCollision"]
+position = Vector2(1280, 215)
+shape = SubResource("RectangleShape_furniture_top_right")
+
+[node name="BottomLeft" type="CollisionShape2D" parent="FurnitureCollision"]
+position = Vector2(320, 660)
+shape = SubResource("RectangleShape_furniture_bottom_left")
+
+[node name="BottomRight" type="CollisionShape2D" parent="FurnitureCollision"]
+position = Vector2(1280, 650)
+shape = SubResource("RectangleShape_furniture_bottom_right")
+
+[node name="AmbientEffects" type="Node2D" parent="."]
+script = ExtResource("18_ambient")
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(800, 780)
 script = ExtResource("2_player")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
@@ -86,7 +127,7 @@ limit_right = 1600
 limit_bottom = 900
 
 [node name="TechnicalInteractable" type="Area2D" parent="."]
-position = Vector2(650, 450)
+position = Vector2(1010, 300)
 script = ExtResource("3_interactable")
 technical_response = "TERMINAL PLACEHOLDER: INTERAÇÃO VALIDADA."
 
@@ -94,12 +135,12 @@ technical_response = "TERMINAL PLACEHOLDER: INTERAÇÃO VALIDADA."
 shape = SubResource("RectangleShape_interactable")
 
 [node name="TechnicalFollower" type="Node2D" parent="."]
-position = Vector2(730, 450)
+position = Vector2(740, 780)
 script = ExtResource("8_follower")
 target_path = NodePath("../Player")
 
 [node name="InteriorTransition" type="Area2D" parent="."]
-position = Vector2(1450, 450)
+position = Vector2(800, 115)
 script = ExtResource("4_transition")
 destination_scene = "res://src/presentation/exploration/technical_interior.tscn"
 
@@ -107,7 +148,7 @@ destination_scene = "res://src/presentation/exploration/technical_interior.tscn"
 shape = SubResource("RectangleShape_transition")
 
 [node name="BattleEncounter" type="Area2D" parent="."]
-position = Vector2(1100, 450)
+position = Vector2(800, 450)
 script = ExtResource("5_encounter")
 battle_scene_path = "res://src/presentation/battle/technical_battle.tscn"
 return_scene_path = "res://src/presentation/lab/lab_world.tscn"
@@ -117,28 +158,28 @@ return_position = Vector2(1000, 450)
 shape = SubResource("CircleShape_encounter")
 
 [node name="TechnicalCheckpoint" type="Area2D" parent="."]
-position = Vector2(850, 650)
+position = Vector2(850, 790)
 script = ExtResource("7_checkpoint")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TechnicalCheckpoint"]
 shape = SubResource("CircleShape_checkpoint")
 
 [node name="TechnicalMissionTrigger" type="Area2D" parent="."]
-position = Vector2(500, 650)
+position = Vector2(650, 450)
 script = ExtResource("11_mission")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TechnicalMissionTrigger"]
 shape = SubResource("RectangleShape_mission")
 
 [node name="TechnicalTrainingStation" type="Area2D" parent="."]
-position = Vector2(350, 450)
+position = Vector2(620, 650)
 script = ExtResource("12_training_station")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TechnicalTrainingStation"]
 shape = SubResource("RectangleShape_training")
 
 [node name="TechnicalWorkshopStation" type="Area2D" parent="."]
-position = Vector2(500, 450)
+position = Vector2(980, 650)
 script = ExtResource("14_workshop_station")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TechnicalWorkshopStation"]
